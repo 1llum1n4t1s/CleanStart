@@ -2,11 +2,11 @@
 
 このリポジトリのエージェント向け作業規約です。構造・責務・データフロー・設計判断は [DESIGN.md](DESIGN.md)、利用方法は [README.md](README.md) を参照してください。
 
-Bun は `package.json` の `packageManager` (`bun@1.4.4`) を正本とする。`bunfig.toml` の `minimumReleaseAge = 86400` は従来の24時間の公開待機を維持し、例外は `minimumReleaseAgeExcludes`、依存の実行許可は `package.json` の `trustedDependencies` に置く。CI は `scripts/Initialize-BunBuild.ps1 -VersionFile package.json` で同じ実行環境を準備する。
+Bun は `package.json` の `packageManager` (`bun@1.4.5`) を正本とする。`bunfig.toml` の `minimumReleaseAge = 86400` は従来の24時間の公開待機を維持し、例外は `minimumReleaseAgeExcludes`、依存の実行許可は `package.json` の `trustedDependencies` に置く。CI は `scripts/Initialize-BunBuild.ps1 -VersionFile package.json` で同じ実行環境を準備する。
 
 ## 開発と検証
 
-CI に合わせる場合は Bun 1.4.4 を使い、依存関係は `bun.lock` を正本とします。
+CI に合わせる場合は Bun 1.4.5 を使い、依存関係は `bun.lock` を正本とします。
 
 ```bash
 bun run deps             # lockfile に従うインストール
