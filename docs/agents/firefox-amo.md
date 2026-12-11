@@ -20,9 +20,7 @@
 
 ## 初回 AMO 登録
 
-AMO slug: `clean-start1`（2026-12-12 に API で初回登録済み、AMO ID 3162608）。
-
-初回は https://addons.mozilla.org/developers/ の「Submit a New Add-on」から、検証済みFirefox XPIをアップロードして登録する。GUIDは `{0cf0de6c-d459-4b75-a129-377868fb26db}` を維持し、categoriesは `privacy-security`、licenseはMITとする。PowerShell publisher（`scripts/Publish-Amo.ps1`）は登録済みGUIDへの新version提出専用で、未登録の404では停止する。初回完了後はCIの `publish-firefox` jobが新versionの提出を担う（secrets は `AMO_JWT_ISSUER` / `AMO_JWT_SECRET`）。人手レビューの承認・公開はCI成功と区別する。
+slug `clean-start1` で登録済み。新 version は CI の `publish-firefox` job が提出する。詳細は [amo-registration.md](amo-registration.md)。
 
 ## ビルドと検証
 
@@ -36,10 +34,4 @@ bun --bun run web-ext lint --source-dir=firefox-build
 
 ## 掲載情報の更新
 
-`--dry-run` は資格情報・ネットワークなしで入力を検証する。このスクリプトはスクリーンショットを更新しないため、AMO Developer Hub から手動アップロードする（`webstore/images/<ロケール>/screenshot-NN.png`）。プライバシーポリシーの正本は `docs/privacy-policy.md`（日英併記の1ファイル）。
-
-リポジトリルートで実行する。AMO 更新は公開依頼時のみ実行し、事前に同じコマンドへ `--dry-run` を付けて入力を確認する。slug は登録後の値に置き換える。
-
-```powershell
-bun "$HOME/.agents/skills/vava/scripts/update-amo-listing.mjs" --slug 'clean-start1' --listing 'ja=webstore/store-listing.firefox.ja.txt' --listing 'en-US=webstore/store-listing.firefox.en.txt' --privacy 'ja=docs/privacy-policy.md' --privacy 'en-US=docs/privacy-policy.md' --name 'ja=Clean Start' --name 'en-US=Clean Start' --homepage 'https://github.com/1llum1n4t1s/CleanStart' --support-url 'https://github.com/1llum1n4t1s/CleanStart/issues' --category 'privacy-security'
-```
+公開依頼時のみ `update-amo-listing.mjs` を `--dry-run` で確認してから実行する。手順は [amo-listing.md](amo-listing.md)。
