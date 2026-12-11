@@ -2,7 +2,7 @@
   "name": "clean-start",
   "version": "1.0.11",
   "type": "commonjs",
-  "description": "History, cache, cookie, and storage cleaner Chrome extension scaffolded in the style of CleanReload.",
+  "description": "History, cache, cookie, and storage cleaner Chrome / Firefox extension scaffolded in the style of CleanReload.",
   "scripts": {
     "deps": "bun scripts/Install-Dependencies.mjs",
     "sync:support": "bun --preserve-symlinks-main ./node_modules/@kagayoi/support-extension/bin/kagayoi-support-sync.mjs",
@@ -14,10 +14,12 @@
   "devDependencies": {
     "@kagayoi/support-extension": "1.0.13",
     "puppeteer": "25.19.0",
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "web-ext": "10.9.0"
   },
   "keywords": [
     "chrome-extension",
+    "firefox-extension",
     "history-cleaner",
     "cache-cleaner",
     "cookie-cleaner"

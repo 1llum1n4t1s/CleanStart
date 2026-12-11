@@ -40,6 +40,19 @@
     serviceWorkers: "options_remove_service_workers"
   });
 
+  // Firefox の browsingData.remove が受け付けないデータ型。
+  // 未知のキーを渡すと呼び出し全体が失敗するため、Firefox では送らず UI でも隠す。
+  const FIREFOX_UNSUPPORTED_DATA_TYPES = Object.freeze(["cacheStorage", "fileSystems"]);
+
+  function isFirefox() {
+    try {
+      const api = typeof browser !== "undefined" ? browser : chrome;
+      return String(api.runtime.getURL("")).startsWith("moz-extension://");
+    } catch (_error) {
+      return false;
+    }
+  }
+
   const TIME_PERIODS = Object.freeze([
     "last_hour",
     "last_day",
@@ -217,8 +230,10 @@
     STARTUP_RELOAD_DATA_TYPES,
     TIME_PERIODS,
     TIME_PERIOD_MESSAGE_KEYS,
+    FIREFOX_UNSUPPORTED_DATA_TYPES,
     ensureDefaults,
     getSince,
+    isFirefox,
     load,
     normalizeDataToRemove,
     normalizeSettings,

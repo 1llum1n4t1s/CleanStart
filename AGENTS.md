@@ -4,6 +4,10 @@
 
 Bun は `package.json` の `packageManager` (`bun@1.4.5`) を正本とする。`bunfig.toml` の `minimumReleaseAge = 86400` は従来の24時間の公開待機を維持し、例外は `minimumReleaseAgeExcludes`、依存の実行許可は `package.json` の `trustedDependencies` に置く。CI は `scripts/Initialize-BunBuild.ps1 -VersionFile package.json` で同じ実行環境を準備する。
 
+## 作業別の手順
+
+- Firefox manifest・AMO 登録・掲載情報・ブラウザ差を扱う前に [docs/agents/firefox-amo.md](docs/agents/firefox-amo.md) を読む。`manifest.json`・`manifest.firefox.json`・`package.json` の version は一致させる。Firefox 配布前は `bun --bun run web-ext lint --source-dir=firefox-build` を実行する（`firefox-build/` と `web-ext-artifacts/` は Git 管理しない生成物）。
+
 ## 開発と検証
 
 CI に合わせる場合は Bun 1.4.5 を使い、依存関係は `bun.lock` を正本とします。

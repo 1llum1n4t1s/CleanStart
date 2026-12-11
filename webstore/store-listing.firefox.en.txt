@@ -1,0 +1,96 @@
+============================================================
+Firefox AMO Listing (English)
+* For Chrome Web Store, see webstore/store-listing.en.txt
+* For Japanese, see webstore/store-listing.firefox.ja.txt
+* The Firefox edition sets a minimum version of Firefox 142 via browser_specific_settings.gecko
+============================================================
+
+■ Name (50 chars max)
+Clean Start
+
+■ Summary (250 chars max)
+One-click cleanup for history, cache, cookies, and site data. Pick the data types and time range, then tap twice to confirm. Lightweight and free, with no tracking, analytics, or telemetry.
+
+■ Description (16,000 chars max)
+A simple, safe cleanup extension for tidying up Firefox's browsing data.
+Click the toolbar icon, choose what to delete and over which time range,
+then tap the button twice — that's it.
+
+■ Key features
+
+- One-click bulk cleanup
+  Run a full cleanup with the current settings directly from the popup.
+  No need to navigate through nested settings screens.
+
+- Pick the data types you need
+  History, cache, cookies, downloads, and form data, plus the data that
+  sites keep inside the browser. Combine only the ones you need.
+
+- Time-range selection
+  Choose from "Last Hour", "Last Day", "Last Week", "Last 4 weeks",
+  or "Everything" for the deletion window.
+
+- Two-tap confirm to prevent accidents
+  The Clear button switches to a "Tap again to confirm" state on the
+  first tap. The second tap within 5 seconds runs the actual cleanup.
+
+- Optional auto-clear on Firefox startup
+  Enable the startup option to wipe data on every launch. A warning
+  banner appears in the popup so you don't enable it accidentally.
+
+- Auto-reload startup tabs
+  When auto-clear on startup removes cache, cookies, or other data that
+  sites keep inside the browser, open web tabs are reloaded in batches.
+
+- Optional tab reload after Clear
+  Enable "Automatically reload all HTTP tabs after clearing" and every
+  open HTTP/HTTPS tab refreshes once cleanup completes.
+
+- Local cleanup, no tracking
+  Cleanup and settings stay inside the browser. Only when you submit the
+  optional contact form are your entered details sent to Kagayoi Support.
+  There is no tracking, analytics, or telemetry.
+
+■ How to use
+
+1. Install the add-on.
+2. Click the Clean Start icon in the toolbar.
+3. Tick the data types you want to delete under "Data to Remove".
+4. Pick a time range under "Time Period".
+5. Tap the Clear button. When it changes to "Tap again to confirm",
+   tap it again within 5 seconds.
+
+■ Behavior on Firefox (important)
+
+Firefox's browsingData API differs from Chrome's, so this extension behaves as follows on Firefox:
+
+- Data types: "Cache Storage" and "File systems" are not supported by Firefox's browsingData API, so those two options are hidden and never deleted. They are available in the Chrome edition.
+- Cache: Firefox's HTTP cache removal cannot be limited to a time range, so selecting Cache clears Firefox's entire HTTP cache regardless of the chosen period.
+- Cleanup applies to the whole current Firefox profile. Deleting for specific sites or domains is not supported.
+
+■ Permissions
+- storage: saves the selected data types, time range, and switches inside the browser.
+- browsingData: the core feature; deletes the selected data types for the selected time range.
+- tabs: enumerates open http/https tabs to reload them after cleanup or at startup. URLs are never stored or sent.
+- https://support.kagayoi.com/*: used only when you submit the optional contact form.
+
+■ Data collection disclosure
+Cleanup itself collects nothing and sends nothing externally. Only when you submit the optional contact form are your email address, verification code, optional name, inquiry content, and environment information (browser and OS) sent to Kagayoi Support (https://support.kagayoi.com). Firefox asks for permission before the message body and environment information are sent.
+
+■ Privacy
+Browsing history, tab URLs, and cleanup settings are never sent anywhere. No remote code is loaded. See docs/privacy-policy.md for details.
+
+■ License
+MIT License
+
+■ Requirements
+Firefox 142 or later.
+
+■ Category (AMO)
+Privacy & Security (privacy-security)
+
+■ Homepage
+https://github.com/1llum1n4t1s/CleanStart
+
+■ Support URL
+https://github.com/1llum1n4t1s/CleanStart/issues

@@ -16,6 +16,18 @@ Localizer.applyDocumentLang();
   const settingsError = document.getElementById("settings-error");
   const settingsInputs = [autorefresh, clearOnStartup, ...removeInputs, ...timePeriodInputs];
 
+  // Firefox の browsingData が扱えないデータ型は、選択肢ごと隠して選べないようにする。
+  const unsupportedTypes = new Set(
+    CleanStartSettings.isFirefox() ? CleanStartSettings.FIREFOX_UNSUPPORTED_DATA_TYPES : []
+  );
+  removeInputs.forEach((input) => {
+    if (unsupportedTypes.has(input.value)) {
+      const row = input.closest("li");
+      if (row) row.hidden = true;
+      input.disabled = true;
+    }
+  });
+
   let currentSettings = null;
   let settingsReady = false;
   let settingsSavePending = false;
@@ -74,7 +86,18 @@ Localizer.applyDocumentLang();
       return;
     }
 
-    currentSettings.dataToRemove.forEach((dataType) => {
+    const visibleTypes = currentSettings.dataToRemove.filter((dataType) => !unsupportedTypes.has(dataType));
+    if (visibleTypes.length === 0) {
+      selectionTags.appendChild(
+        createSelectionChip(
+          getLabel("popup_nothing_selected", "Nothing selected"),
+          "empty"
+        )
+      );
+      return;
+    }
+
+    visibleTypes.forEach((dataType) => {
       const messageKey = CleanStartSettings.DATA_TYPE_MESSAGE_KEYS[dataType];
       selectionTags.appendChild(
         createSelectionChip(getLabel(messageKey, dataType))
@@ -97,7 +120,7 @@ Localizer.applyDocumentLang();
     updateClearOnStartupWarning();
 
     removeInputs.forEach((input) => {
-      input.checked = settings.dataToRemove.includes(input.value);
+      input.checked = settings.dataToRemove.includes(input.value) && !unsupportedTypes.has(input.value);
     });
 
     timePeriodInputs.forEach((input) => {

@@ -72,6 +72,8 @@ test("起動時クリアへ手動クリアが重なっても削除と再読み�
       STARTUP_RELOAD_DATA_TYPES: new Set(["cache"]),
       ensureDefaults: async () => settings,
       load: async () => settings,
+      FIREFOX_UNSUPPORTED_DATA_TYPES: ["cacheStorage", "fileSystems"],
+      isFirefox: () => false,
       toRemoveObject: () => ({ cache: true }),
       getSince: () => 123
     },
@@ -102,4 +104,60 @@ test("起動時クリアへ手動クリアが重なっても削除と再読み�
   assert.equal(response.ok, true);
   assert.equal(removeCalls.length, 1, "browsingData.remove は1回だけ実行する");
   assert.equal(queryCalls.length, 2, "起動時の2段階 discovery を1系統だけ実行する");
+});
+
+test("Firefox では importScripts なしで読み込み、browsingData が扱えないデータ型を送らない", async () => {
+  const removeCalls = [];
+  const listeners = {};
+  const extensionId = "{0cf0de6c-d459-4b75-a129-377868fb26db}";
+  const stored = {
+    autorefresh: false,
+    clearonstartup: false,
+    dataToRemove: JSON.stringify(["cache", "cacheStorage", "fileSystems", "indexedDB"]),
+    timePeriod: "last_hour"
+  };
+  const chrome = {
+    runtime: {
+      id: extensionId,
+      lastError: null,
+      getURL: (suffix) => `moz-extension://11111111-2222-3333-4444-555555555555/${suffix}`,
+      onInstalled: { addListener: () => {} },
+      onStartup: { addListener: () => {} },
+      onMessage: { addListener: (listener) => { listeners.message = listener; } }
+    },
+    storage: {
+      local: {
+        get: (_keys, callback) => callback({ ...stored }),
+        set: (_payload, callback) => callback()
+      }
+    },
+    browsingData: {
+      remove(options, removeObject, callback) {
+        removeCalls.push({ options, removeObject });
+        callback();
+      }
+    },
+    tabs: { query: (_info, callback) => callback([]), reload: (_id, callback) => callback() },
+    action: { setBadgeBackgroundColor: (_d, cb) => cb(), setBadgeText: (_d, cb) => cb() }
+  };
+  const context = { chrome, console, setTimeout: (callback) => { queueMicrotask(callback); return 0; } };
+  vm.createContext(context);
+  for (const file of ["settings.js", "security.js"]) {
+    const source = fs.readFileSync(path.join(__dirname, "..", "src", "shared", file), "utf8");
+    vm.runInContext(source, context, { filename: file });
+  }
+  vm.runInContext(BACKGROUND_SOURCE, context, { filename: "background.js" });
+
+  const response = await new Promise((resolve) => {
+    listeners.message(
+      { type: "clear-active-tab" },
+      { id: extensionId, url: "moz-extension://11111111-2222-3333-4444-555555555555/popup.html" },
+      resolve
+    );
+  });
+
+  assert.equal(response.ok, true);
+  assert.equal(removeCalls.length, 1);
+  // 別 realm のオブジェクトなので、プロトタイプ差を避けて JSON で比較する。
+  assert.equal(JSON.stringify(removeCalls[0].removeObject), JSON.stringify({ cache: true, indexedDB: true }));
 });

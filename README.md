@@ -1,10 +1,19 @@
 # Clean Start
 
-履歴、キャッシュ、Cookie、各種サイト保存データを、ポップアップからまとめて削除できる Chrome 拡張機能です。
+履歴、キャッシュ、Cookie、各種サイト保存データを、ポップアップからまとめて削除できる Chrome / Firefox 拡張機能です。
 
 ## インストール
 
 ソースを利用する場合は、リポジトリをダウンロードして展開し、Chrome の `chrome://extensions` でデベロッパーモードを有効にします。「パッケージ化されていない拡張機能を読み込む」から `manifest.json` があるフォルダーを選んでください。
+
+### Firefox（142 以降）
+
+Firefox 版は AMO から入手できます（公開後）。ソースからは `manifest.firefox.json` を `manifest.json` として配置したフォルダー（[docs/agents/firefox-amo.md](docs/agents/firefox-amo.md) の手順で `firefox-build/` を作成）を、`about:debugging` の「一時的なアドオンを読み込む」で指定します。
+
+> **Firefox 版での挙動の違い**
+> Firefox の browsingData API は Chrome と仕様が異なります。
+> - **削除対象の選択肢**: Firefox が扱えない「Cache Storage」「ファイルシステム」は表示せず、削除しません。
+> - **キャッシュ**: Firefox の HTTP キャッシュ削除は期間を絞れないため、キャッシュを選ぶと期間にかかわらず Firefox 全体のキャッシュを削除します。
 
 ## 使い方
 
@@ -33,6 +42,6 @@
 - 設定の保存・読み込みに失敗した場合は、ポップアップを開き直して保存済みの設定を確認してください。保存中・削除中や設定を読み込めない状態では、設定変更や新たな削除操作を行えません。設定を変更すると、削除ボタンの確認は解除されます。
 - ポップアップの問い合わせボタンから、メール認証後に Kagayoi Support へ問い合わせできます。フォーム部品を読み込めない場合は Web の問い合わせ窓口へ移動します。
 
-通常の削除処理は Chrome 内で完結します。問い合わせを利用すると入力情報を Kagayoi Support へ送信し、認証情報を拡張機能内に保存します。詳細は [プライバシーポリシー](docs/privacy-policy.md) を参照してください。
+通常の削除処理は Chrome / Firefox 内で完結します。問い合わせを利用すると入力情報を Kagayoi Support へ送信し、認証情報を拡張機能内に保存します。詳細は [プライバシーポリシー](docs/privacy-policy.md) を参照してください。
 
 開発・検証・配布用 ZIP 作成については [AGENTS.md](AGENTS.md)、内部構造については [DESIGN.md](DESIGN.md) を参照してください。

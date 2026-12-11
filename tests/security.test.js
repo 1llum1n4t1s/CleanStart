@@ -53,6 +53,14 @@ describe("isAuthorizedSender", () => {
     assert.equal(CleanStartSecurity.isAuthorizedSender(sender, RUNTIME_ID), false);
   });
 
+  test("Firefox の moz-extension:// の popup も通過", () => {
+    const sender = {
+      id: RUNTIME_ID,
+      url: "moz-extension://11111111-2222-3333-4444-555555555555/popup.html"
+    };
+    assert.equal(CleanStartSecurity.isAuthorizedSender(sender, RUNTIME_ID), true);
+  });
+
   test("sender.url が undefined でも他条件が揃えば通過 (SW 自己送信を想定)", () => {
     const sender = { id: RUNTIME_ID };
     assert.equal(CleanStartSecurity.isAuthorizedSender(sender, RUNTIME_ID), true);

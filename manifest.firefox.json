@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_app_name__",
+  "description": "__MSG_app_description__",
+  "version": "1.0.11",
+  "default_locale": "en",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{0cf0de6c-d459-4b75-a129-377868fb26db}",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["personallyIdentifyingInfo", "authenticationInfo"],
+        "optional": ["personalCommunications", "technicalAndInteraction"]
+      }
+    }
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "__MSG_app_name__",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "scripts": [
+      "src/shared/settings.js",
+      "src/shared/security.js",
+      "src/background/background.js"
+    ]
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage",
+    "browsingData",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://support.kagayoi.com/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

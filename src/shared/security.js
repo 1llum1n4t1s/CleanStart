@@ -6,7 +6,7 @@
   //   1. sender が存在する
   //   2. sender.id が自拡張の runtime.id と一致 (他拡張の弾き)
   //   3. sender.tab が存在しない (content script の弾き)
-  //   4. sender.url が chrome-extension:// で始まる (将来の web_accessible 経由攻撃の弾き)
+  //   4. sender.url が chrome-extension:// （Firefox は moz-extension://）で始まる (将来の web_accessible 経由攻撃の弾き)
   //
   // 4 は将来 content script や web_accessible_resources を追加した際の保険。
   // 現状は 1-3 で十分だが、コメント依存でなく構造ガードに昇格させる。
@@ -20,7 +20,11 @@
     if (sender.tab) {
       return false;
     }
-    if (typeof sender.url === "string" && !sender.url.startsWith("chrome-extension://")) {
+    if (
+      typeof sender.url === "string"
+      && !sender.url.startsWith("chrome-extension://")
+      && !sender.url.startsWith("moz-extension://")
+    ) {
       return false;
     }
     return true;

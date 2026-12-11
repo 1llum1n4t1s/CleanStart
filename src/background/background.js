@@ -1,5 +1,9 @@
-importScripts("../shared/settings.js");
-importScripts("../shared/security.js");
+// Chrome の Service Worker は importScripts で共有 JS を読む。
+// Firefox の background は manifest の scripts 配列で同じ順に読み込まれ、importScripts は無い。
+if (typeof importScripts === "function") {
+  importScripts("../shared/settings.js");
+  importScripts("../shared/security.js");
+}
 
 // 起動直後はタブ一覧の取得タイミングがブラウザ側で確定していない。
 // 1.2s と 2.5s の 2 回に分けて discovery することで、後から復元される
@@ -186,6 +190,11 @@ function runClear(loadSettings, intent) {
 
 async function clearDataWithSettings(settings) {
   const removeObject = CleanStartSettings.toRemoveObject(settings.dataToRemove);
+  if (CleanStartSettings.isFirefox()) {
+    for (const unsupported of CleanStartSettings.FIREFOX_UNSUPPORTED_DATA_TYPES) {
+      delete removeObject[unsupported];
+    }
+  }
   const shouldReloadStartupTabs = settings.dataToRemove.some((dataType) =>
     CleanStartSettings.STARTUP_RELOAD_DATA_TYPES.has(dataType)
   );
