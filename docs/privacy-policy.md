@@ -60,6 +60,7 @@ press the button.
 - The email address, optional name, inquiry category, subject, and
   message you entered
 - Product ID, extension version, and locale
+- Browser type and version, OS type and version, and CPU architecture (used to investigate issues and respond to inquiries)
 
 On first use, the six-digit code delivered by email is sent to Kagayoi
 Support to verify you. After verification, Kagayoi Support stores the
@@ -159,6 +160,7 @@ reflected on this page.
 
 - 入力されたメールアドレス、お名前（任意）、問い合わせ種別、件名、本文
 - 製品ID、拡張機能のバージョン、ロケール
+- ブラウザの種類とバージョン、OS の種類とバージョン、CPU アーキテクチャ（不具合の調査と問い合わせ対応に使用）
 
 初回はメールで届く6桁の確認コードを Kagayoi Support へ送信して本人確認します。認証後の問い合わせと返信は、利用者本人とサポート担当者が確認できるよう Kagayoi Support に保存します。削除設定、閲覧履歴、タブの URL は送信しません。
 

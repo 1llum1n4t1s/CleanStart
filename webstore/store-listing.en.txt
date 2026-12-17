@@ -139,7 +139,7 @@ Chrome startup.
 Cleanup does not communicate with an external server. Only when the user
 submits the optional contact form does the extension send the entered
 email address, optional name, inquiry content, product/version/locale
-metadata, email verification code, and support-session access token to
+metadata, browser and OS type and version, CPU architecture, email verification code, and support-session access token to
 https://support.kagayoi.com.
 
 ■ Remote code
