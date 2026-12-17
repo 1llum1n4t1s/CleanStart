@@ -34,4 +34,4 @@ bun --bun run web-ext lint --source-dir=firefox-build
 
 ## 掲載情報の更新
 
-公開依頼時のみ `update-amo-listing.mjs` を `--dry-run` で確認してから実行する。手順は [amo-listing.md](amo-listing.md)。
+公開依頼時のみ Edictora で差分を確認してから更新する。手順は [amo-listing.md](amo-listing.md)。

@@ -17,7 +17,6 @@ Click the toolbar icon, choose what to delete and over which time range,
 then tap the button twice — that's it.
 
 ■ Key features
-
 - One-click bulk cleanup
   Run a full cleanup with the current settings directly from the popup.
   No need to navigate through nested settings screens.
@@ -52,7 +51,6 @@ then tap the button twice — that's it.
   There is no tracking, analytics, or telemetry.
 
 ■ How to use
-
 1. Install the add-on.
 2. Click the Clean Start icon in the toolbar.
 3. Tick the data types you want to delete under "Data to Remove".
@@ -61,7 +59,6 @@ then tap the button twice — that's it.
    tap it again within 5 seconds.
 
 ■ Behavior on Firefox (important)
-
 Firefox's browsingData API differs from Chrome's, so this extension behaves as follows on Firefox:
 
 - Data types: "Cache Storage" and "File systems" are not supported by Firefox's browsingData API, so those two options are hidden and never deleted. They are available in the Chrome edition.
@@ -94,3 +91,4 @@ https://github.com/1llum1n4t1s/CleanStart
 
 ■ Support URL
 https://github.com/1llum1n4t1s/CleanStart/issues
+=== END ===

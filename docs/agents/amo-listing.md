@@ -1,10 +1,7 @@
 # AMO 掲載情報の更新
 
-公開依頼時のみ、リポジトリルートで実行する。事前に同じコマンドへ `--dry-run`（資格情報・ネットワーク不要で入力を検証）を付けて確認する。
+AMO の掲載情報の更新は公開依頼時のみ、Edictora の `amo` で行う（手順は vava Skill の Firefox AMO 節）。対象と正本は `%APPDATA%\Edictora\config.json` の `amoAddons` にある `clean-start1` の設定で、公開前に `edictora_amo_diff`（`edictora amo diff --item 'clean-start1'`）で差分を確認する。`push` は下書きがなく即公開されうる。
 
-```powershell
-bun "$HOME/.agents/skills/vava/scripts/update-amo-listing.mjs" --slug 'clean-start1' --listing 'ja=webstore/store-listing.firefox.ja.txt' --listing 'en-US=webstore/store-listing.firefox.en.txt' --privacy 'ja=docs/privacy-policy.md' --privacy 'en-US=docs/privacy-policy.md' --name 'ja=Clean Start' --name 'en-US=Clean Start' --homepage 'https://github.com/1llum1n4t1s/CleanStart' --support-url 'https://github.com/1llum1n4t1s/CleanStart/issues' --category 'privacy-security'
-```
+掲載文の正本は `webstore/store-listing.firefox.{ja,en}.txt`。`■` 見出しと末尾の `=== END ===` は抽出範囲の目印なので形を変えない。スクリーンショットはこの設定の対象外で、AMO Developer Hub から手動でアップロードする。
 
-- スクリーンショットは更新されないため、AMO Developer Hub から `webstore/images/<ロケール>/screenshot-NN.png` を手動アップロードする。
 - プライバシーポリシーの正本は `docs/privacy-policy.md`（日英併記の1ファイル）。
