@@ -1,6 +1,6 @@
 {
   "name": "clean-start",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "type": "commonjs",
   "description": "History, cache, cookie, and storage cleaner Chrome / Firefox extension scaffolded in the style of CleanReload.",
   "scripts": {
