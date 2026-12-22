@@ -6,7 +6,7 @@
 
 - `background.js` の `importScripts` は `typeof importScripts === "function"` のときだけ呼ぶ。Firefox は `manifest.firefox.json` の `background.scripts` が `settings.js`・`security.js`・`background.js` をこの順に読む。
 - Firefox の `browsingData.remove` は `cacheStorage`・`fileSystems` を受け付けない（未知キーで呼び出し全体が失敗する）。`CleanStartSettings.FIREFOX_UNSUPPORTED_DATA_TYPES` を background で送信前に除き、popup でも選択肢を隠す。判定は `CleanStartSettings.isFirefox()`（`runtime.getURL("")` が `moz-extension://`）。
-- Firefox の HTTP キャッシュ削除は期間を絞れず全体削除になる。この挙動と上の差を、README と `webstore/store-listing.firefox.{ja,en}.txt` に明示する。
+- Firefox は `cache`・`indexedDB`・`serviceWorkers` の削除で `since` を無視して全期間を消す。`localStorage` は `since` 付きだと `remove` 全体が失敗するため、期間が全期間以外なら送らない（`since` を外して送ることもしない）。定義は `settings.js` の `FIREFOX_PERIOD_IGNORED_DATA_TYPES`・`FIREFOX_ALL_TIME_ONLY_DATA_TYPES`（Firefox 142 の `toolkit/components/extensions/parent/ext-browsingData.js` で確認）。この挙動と上の差を、README と `webstore/store-listing.firefox.{ja,en}.txt` に明示する。
 - `security.js` の送信元検証は `chrome-extension://` と `moz-extension://` の両方を許可する。
 - ページ注入や広域ホスト権限を追加しない。
 

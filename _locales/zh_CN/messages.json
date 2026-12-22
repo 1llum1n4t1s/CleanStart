@@ -3,13 +3,7 @@
     "message": "Clean Start"
   },
   "app_description": {
-    "message": "通过可配置的选项，清除 Chrome 的历史记录、缓存、Cookie 和网站存储数据。"
-  },
-  "popup_brand_subtitle": {
-    "message": "历史记录与缓存清理工具"
-  },
-  "popup_hint": {
-    "message": "一键清除当前配置文件中的浏览数据。"
+    "message": "通过可配置的选项，清除浏览器的历史记录、缓存、Cookie 和网站存储数据。"
   },
   "popup_clear": {
     "message": "清除"
@@ -24,34 +18,168 @@
     "message": "完成"
   },
   "popup_clear_failed": {
-    "message": "失败 - 点击重试"
+    "message": "失败 - 重新确认"
+  },
+  "popup_timeout": {
+    "message": "耗时较长"
+  },
+  "popup_failed_detail": {
+    "message": "清除未能完成，部分数据可能已被删除。请重新确认后重试；如果仍然失败，请联系支持。"
+  },
+  "popup_timeout_detail": {
+    "message": "清除可能仍在进行。请不要立即重试，稍等片刻后重新打开此弹出窗口。"
+  },
+  "popup_done_result": {
+    "message": "已删除（$PERIOD$）：$ITEMS$。",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      },
+      "period": {
+        "content": "$2"
+      }
+    }
+  },
+  "popup_done_period_ignored": {
+    "message": "以下项目不受时间范围限制，已全部删除：$ITEMS$。",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_done_unknown": {
+    "message": "清除操作已完成。"
+  },
+  "popup_done_nothing": {
+    "message": "没有删除任何数据。"
+  },
+  "popup_list_locale": {
+    "message": "zh-CN"
   },
   "popup_settings_failed": {
     "message": "无法保存或加载设置。请重新打开此弹出窗口，检查已保存的设置。"
   },
+  "popup_load_failed": {
+    "message": "无法加载设置。请重新加载。"
+  },
+  "popup_reload": {
+    "message": "重新加载"
+  },
   "popup_current_settings": {
-    "message": "当前清除目标"
+    "message": "当前设置"
   },
   "popup_current_hint": {
     "message": "点击“清除”后，将按这些设置执行。"
   },
   "popup_selected_data": {
-    "message": "将清除的项目"
+    "message": "要清除的数据"
   },
   "popup_nothing_selected": {
     "message": "未选择任何项目"
+  },
+  "popup_cancel": {
+    "message": "取消"
+  },
+  "popup_choose_data": {
+    "message": "选择要删除的项目"
+  },
+  "popup_select_all": {
+    "message": "全选"
+  },
+  "popup_select_none": {
+    "message": "全部取消"
+  },
+  "popup_history_kept": {
+    "message": "浏览历史记录将保留。"
+  },
+  "popup_caution_db": {
+    "message": "带 ⚠ 的项目可能会清除网站中未完成的内容。"
+  },
+  "popup_firefox_period_ignored_item": {
+    "message": "在 Firefox 中，无论时间范围如何，都会全部删除。"
+  },
+  "popup_firefox_period_ignored": {
+    "message": "以下项目无论时间范围如何都会全部删除：$ITEMS$。",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_firefox_all_time_only": {
+    "message": "在 Firefox 中，只有时间范围为“全部时间”时才能删除。"
+  },
+  "popup_firefox_all_time_only_skipped": {
+    "message": "以下项目只能按“全部时间”删除，因此不会删除：$ITEMS$。",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_startup_range": {
+    "message": "启动时也只删除时间范围（$PERIOD$）内的数据，更早的数据会保留。",
+    "placeholders": {
+      "period": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_startup_range_except": {
+    "message": "启动时只删除时间范围（$PERIOD$）内的数据，但以下项目会全部删除：$ITEMS$。",
+    "placeholders": {
+      "period": {
+        "content": "$1"
+      },
+      "items": {
+        "content": "$2"
+      }
+    }
+  },
+  "popup_startup_logout": {
+    "message": "可能会退出各网站的登录。"
+  },
+  "popup_autorefresh_note": {
+    "message": "页面中正在输入的内容可能会丢失。"
+  },
+  "popup_details": {
+    "message": "详细说明"
+  },
+  "popup_group_history": {
+    "message": "历史记录"
+  },
+  "popup_group_sites": {
+    "message": "登录和网站设置"
+  },
+  "popup_group_temp": {
+    "message": "临时文件"
+  },
+  "popup_group_apps": {
+    "message": "应用保存的数据"
+  },
+  "popup_period_warning": {
+    "message": "部分项目不按时间范围删除"
   },
   "options_common": {
     "message": "通用设置"
   },
   "options_common_1": {
-    "message": "清除后自动重新加载所有 HTTP 标签页"
+    "message": "清除后自动重新加载所有已打开的网页"
   },
   "options_common_2": {
-    "message": "Chrome 启动时自动清除"
+    "message": "浏览器启动时自动清除"
   },
   "options_clearonstartup_warning": {
-    "message": "注意：启用后，每次 Chrome 启动时都会自动清除所选的全部数据。可能会退出各网站的登录，并丢失会话数据。"
+    "message": "注意：每次启动浏览器时，都会不经确认自动删除。对象：$ITEMS$（$PERIOD$）",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      },
+      "period": {
+        "content": "$2"
+      }
+    }
   },
   "options_remove": {
     "message": "要清除的数据"
@@ -72,19 +200,25 @@
     "message": "最近 4 周"
   },
   "options_everything": {
-    "message": "全部"
+    "message": "全部时间"
   },
   "options_remove_cache": {
     "message": "缓存"
   },
   "options_remove_cache_desc": {
-    "message": "清除 Chrome 为加快网站加载速度而保存的图片、CSS 和 JavaScript 等临时文件。下次加载页面时可能会稍慢一些，但登录信息和已保存的表单内容通常会保留。"
+    "message": "清除浏览器为加快网站加载速度而保存的图片、CSS 和 JavaScript 等临时文件。下次加载页面时可能会稍慢一些，但登录信息和已保存的表单内容通常会保留。"
+  },
+  "options_remove_cache_impact": {
+    "message": "仅需重新下载，下次加载稍慢"
   },
   "options_remove_cache_storage": {
-    "message": "Cache Storage"
+    "message": "离线数据（Cache Storage）"
   },
   "options_remove_cache_storage_desc": {
     "message": "清除现代网络应用和 PWA 为支持离线使用和加快加载而使用的 Cache Storage 数据。不会删除书签或已保存的密码，但部分网站可能需要重新下载应用资源或重建离线数据。"
+  },
+  "options_remove_cache_storage_impact": {
+    "message": "离线数据需重新下载"
   },
   "options_remove_cookies": {
     "message": "Cookie"
@@ -92,17 +226,26 @@
   "options_remove_cookies_desc": {
     "message": "清除用于保存登录会话、网站偏好、购物车状态等信息的 Cookie。这可能会导致退出网站登录或重置网站设置。不会删除已保存的密码本身。"
   },
+  "options_remove_cookies_impact": {
+    "message": "会退出许多网站的登录"
+  },
   "options_remove_downloads": {
     "message": "下载记录"
   },
   "options_remove_downloads_desc": {
-    "message": "仅清除 Chrome 的下载记录列表，不会删除保存在电脑上的实际文件。"
+    "message": "仅清除浏览器的下载记录列表，不会删除保存在电脑上的实际文件。"
+  },
+  "options_remove_downloads_impact": {
+    "message": "只清除列表，文件保留"
   },
   "options_remove_fsys": {
     "message": "文件系统"
   },
   "options_remove_fsys_desc": {
-    "message": "清除旧版浏览器文件系统 API 创建的网站数据。不会删除普通的本地文件或文档。在新版 Chrome 中，只有少数旧版网络应用会受影响。"
+    "message": "清除旧版浏览器文件系统 API 创建的网站数据。不会删除普通的本地文件或文档。在新版浏览器中，只有少数旧版网络应用会受影响。"
+  },
+  "options_remove_fsys_impact": {
+    "message": "部分旧版网络应用的数据会消失"
   },
   "options_remove_forms": {
     "message": "表单数据"
@@ -110,29 +253,44 @@
   "options_remove_forms_desc": {
     "message": "清除已保存的表单建议，例如姓名、地址和之前输入过的值。这可能会减少自动填充建议，但不会直接删除已保存的密码或当前的登录会话。"
   },
+  "options_remove_forms_impact": {
+    "message": "输入建议会消失"
+  },
   "options_remove_history": {
     "message": "历史记录"
   },
   "options_remove_history_desc": {
     "message": "删除所选时间范围内的浏览记录。地址栏建议和“历史记录”页面将不再包含这些条目。不会关闭当前已打开的标签页。"
   },
+  "options_remove_history_impact": {
+    "message": "访问记录和地址栏建议会消失"
+  },
   "options_remove_db": {
-    "message": "Indexed DB"
+    "message": "应用数据库（IndexedDB）"
   },
   "options_remove_db_desc": {
     "message": "删除网站和网络应用创建的 IndexedDB 数据库。这可能会清除离线数据、缓存的应用状态，或某些网站保存在本地的未完成内容。可能需要重新登录，或让网站重新同步。"
   },
+  "options_remove_db_impact": {
+    "message": "未完成的内容可能丢失"
+  },
   "options_remove_storage": {
-    "message": "Local Storage"
+    "message": "网站设置数据（Local Storage）"
   },
   "options_remove_storage_desc": {
     "message": "清除网站保存的 Local Storage 数据，例如少量设置、界面偏好和轻量的会话状态。部分网站可能会重置显示选项，或丢失本地保存的状态。"
   },
+  "options_remove_storage_impact": {
+    "message": "网站设置可能被重置"
+  },
   "options_remove_service_workers": {
-    "message": "Service Workers"
+    "message": "后台任务（Service Worker）"
   },
   "options_remove_service_workers_desc": {
     "message": "清除网站用于后台更新、通知和离线功能的 Service Worker 注册。许多网站会在下次访问时重新创建，但离线功能、推送行为或应用状态可能需要重新初始化。"
+  },
+  "options_remove_service_workers_impact": {
+    "message": "通知和离线功能会暂时停止"
   },
   "languageAuto": {
     "message": "自动（跟随浏览器）"

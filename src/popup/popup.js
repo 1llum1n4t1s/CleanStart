@@ -14,12 +14,34 @@ Localizer.applyDocumentLang();
   const selectionTags = document.getElementById("selection-tags");
   const periodChip = document.getElementById("period-chip");
   const settingsError = document.getElementById("settings-error");
-  const settingsInputs = [autorefresh, clearOnStartup, ...removeInputs, ...timePeriodInputs];
+  const selectAllButton = document.getElementById("select-all-btn");
+  const selectNoneButton = document.getElementById("select-none-btn");
+  const settingsInputs = [
+    autorefresh, clearOnStartup, selectAllButton, selectNoneButton, ...removeInputs, ...timePeriodInputs
+  ];
+  const popupShell = document.querySelector(".popup-shell");
+  const cautionNote = document.getElementById("caution-note");
+  const resultNote = document.getElementById("result-note");
+  const failurePanel = document.getElementById("failure-panel");
+  const failureText = document.getElementById("failure-text");
+  const contactButton = document.getElementById("contact-btn");
+  const loadError = document.getElementById("load-error");
+  const reloadButton = document.getElementById("reload-btn");
+  const cancelButton = document.getElementById("cancel-btn");
+  const clearStatus = document.getElementById("clear-status");
+  const barSummary = document.getElementById("bar-summary");
+  const historyKept = document.getElementById("history-kept");
+  const periodIgnoredNote = document.getElementById("period-ignored-note");
+  const skippedNote = document.getElementById("skipped-note");
+  // 詳しい注記は固定バーの下に置き、バーには1行の入口だけを出す。
+  const periodWarningButton = document.getElementById("period-warning-btn");
+  periodWarningButton.addEventListener("click", () => window.scrollTo(0, 0));
+  const startupRange = document.getElementById("startup-range");
+  const chooseDataButton = document.getElementById("choose-data-btn");
 
+  const firefox = CleanStartSettings.isFirefox();
   // Firefox の browsingData が扱えないデータ型は、選択肢ごと隠して選べないようにする。
-  const unsupportedTypes = new Set(
-    CleanStartSettings.isFirefox() ? CleanStartSettings.FIREFOX_UNSUPPORTED_DATA_TYPES : []
-  );
+  const unsupportedTypes = new Set(firefox ? CleanStartSettings.FIREFOX_UNSUPPORTED_DATA_TYPES : []);
   removeInputs.forEach((input) => {
     if (unsupportedTypes.has(input.value)) {
       const row = input.closest("li");
@@ -28,14 +50,61 @@ Localizer.applyDocumentLang();
     }
   });
 
+  // 非表示の要素も aria-describedby では読まれるため、Firefox のときだけ結び付ける。
+  if (firefox) {
+    [
+      ...CleanStartSettings.FIREFOX_PERIOD_IGNORED_DATA_TYPES,
+      ...CleanStartSettings.FIREFOX_ALL_TIME_ONLY_DATA_TYPES
+    ].forEach((dataType) => {
+      const noteId = `firefox-${dataType}-note`;
+      document.getElementById(noteId).hidden = false;
+      document.getElementById(dataType).setAttribute("aria-describedby", `${dataType}-impact ${noteId}`);
+    });
+  }
+
   let currentSettings = null;
   let settingsReady = false;
   let settingsSavePending = false;
 
+  // 現在の期間で実際に削除される項目。要約・件数・空判定はこれに揃える。
+  function selectedTypes() {
+    return currentSettings
+      ? CleanStartSettings.getRemovableDataTypes(
+        currentSettings.dataToRemove, currentSettings.timePeriod, firefox
+      )
+      : [];
+  }
+
+  // 指定した期間を Firefox が無視して、全期間を削除する項目。
+  function periodIgnoredTypes(types, timePeriod) {
+    return firefox && timePeriod !== "everything"
+      ? types.filter((type) => CleanStartSettings.FIREFOX_PERIOD_IGNORED_DATA_TYPES.includes(type))
+      : [];
+  }
+
+  // 無効化するとフォーカスが body へ落ちるため、元の操作位置を覚えて有効化後に戻す。
+  let focusToRestore = null;
+
   function updateControlAvailability() {
-    const disabled = !settingsReady || settingsSavePending || clearButton.dataset.state === "busy";
-    clearButton.disabled = disabled;
-    settingsInputs.forEach((input) => { input.disabled = disabled; });
+    const locked = !settingsReady || settingsSavePending || clearButton.dataset.state === "busy";
+    const empty = settingsReady && selectedTypes().length === 0;
+    const active = document.activeElement;
+    if (locked && (active === clearButton || settingsInputs.includes(active))) {
+      focusToRestore = active;
+    }
+    clearButton.disabled = locked || empty;
+    clearButton.dataset.empty = String(empty);
+    chooseDataButton.hidden = !empty;
+    settingsInputs.forEach((input) => {
+      input.disabled = locked || unsupportedTypes.has(input.value);
+    });
+    if (!locked && focusToRestore) {
+      const current = document.activeElement;
+      if ((current === document.body || current === focusToRestore) && !focusToRestore.disabled) {
+        focusToRestore.focus();
+      }
+      focusToRestore = null;
+    }
   }
 
   // 文言は共通モジュール Localizer 経由で引く（選択言語 → ブラウザ言語 → 英語 fallback）。
@@ -49,9 +118,29 @@ Localizer.applyDocumentLang();
     labels = {
       idle: getLabel("popup_clear", "Clear"),
       busy: getLabel("popup_clearing", "Clearing..."),
+      confirming: getLabel("popup_confirm", "Click again to confirm"),
       done: getLabel("popup_clean", "Done"),
-      error: getLabel("popup_clear_failed", "Failed - tap to retry")
+      error: getLabel("popup_clear_failed", "Failed - confirm again"),
+      timeout: getLabel("popup_timeout", "Taking longer than expected")
     };
+  }
+
+  function periodLabel(timePeriod = currentSettings.timePeriod) {
+    const timeKey = CleanStartSettings.TIME_PERIOD_MESSAGE_KEYS[timePeriod];
+    return getLabel(timeKey, timePeriod);
+  }
+
+  function dataTypeLabel(dataType) {
+    return getLabel(CleanStartSettings.DATA_TYPE_MESSAGE_KEYS[dataType], dataType);
+  }
+
+  // <html lang> はブラウザー言語のことがあるため、実際に引けている文言の言語で区切る（未対応言語は英語）。
+  function formatList(names) {
+    return new Intl.ListFormat(getLabel("popup_list_locale", "en")).format(names);
+  }
+
+  function itemsMessage(messageKey, types) {
+    return Localizer.t(messageKey, [formatList(types.map(dataTypeLabel))], "");
   }
 
   function createSelectionChip(text, variant) {
@@ -71,45 +160,86 @@ Localizer.applyDocumentLang();
       return;
     }
 
-    const timeKey = CleanStartSettings.TIME_PERIOD_MESSAGE_KEYS[currentSettings.timePeriod];
-    periodChip.textContent = getLabel(timeKey, currentSettings.timePeriod);
+    periodChip.textContent = periodLabel();
 
-    selectionTags.innerHTML = "";
+    selectionTags.textContent = "";
 
-    if (currentSettings.dataToRemove.length === 0) {
+    const types = selectedTypes();
+
+    if (types.length === 0) {
       selectionTags.appendChild(
-        createSelectionChip(
-          getLabel("popup_nothing_selected", "Nothing selected"),
-          "empty"
-        )
+        createSelectionChip(getLabel("popup_nothing_selected", "Nothing selected"), "empty")
       );
-      return;
+      barSummary.textContent = getLabel("popup_nothing_selected", "Nothing selected");
+    } else {
+      types.forEach((dataType) => {
+        // 既定でも選ばれる IndexedDB は作業途中のデータを失いうるため、印を付ける。
+        const caution = dataType === "indexedDB";
+        const name = dataTypeLabel(dataType);
+        selectionTags.appendChild(
+          createSelectionChip(caution ? `⚠ ${name}` : name, caution ? "caution" : undefined)
+        );
+      });
+      barSummary.textContent = `${periodChip.textContent} · ${getLabel("popup_selected_data", "Data to remove")}: ${types.length}`;
     }
 
-    const visibleTypes = currentSettings.dataToRemove.filter((dataType) => !unsupportedTypes.has(dataType));
-    if (visibleTypes.length === 0) {
-      selectionTags.appendChild(
-        createSelectionChip(
-          getLabel("popup_nothing_selected", "Nothing selected"),
-          "empty"
-        )
-      );
-      return;
-    }
+    cautionNote.hidden = !types.includes("indexedDB");
+    historyKept.hidden = types.length === 0 || types.includes("history");
 
-    visibleTypes.forEach((dataType) => {
-      const messageKey = CleanStartSettings.DATA_TYPE_MESSAGE_KEYS[dataType];
-      selectionTags.appendChild(
-        createSelectionChip(getLabel(messageKey, dataType))
-      );
-    });
+    const ignored = periodIgnoredTypes(types, currentSettings.timePeriod);
+    periodIgnoredNote.hidden = ignored.length === 0;
+    periodIgnoredNote.textContent = ignored.length > 0
+      ? itemsMessage("popup_firefox_period_ignored", ignored)
+      : "";
+
+    const skipped = currentSettings.dataToRemove.filter(
+      (type) => !unsupportedTypes.has(type) && !types.includes(type)
+    );
+    skippedNote.hidden = skipped.length === 0;
+    skippedNote.textContent = skipped.length > 0
+      ? itemsMessage("popup_firefox_all_time_only_skipped", skipped)
+      : "";
+    periodWarningButton.hidden = ignored.length === 0 && skipped.length === 0;
   }
 
   function updateClearOnStartupWarning() {
-    if (!clearOnStartupWarning) {
-      return;
+    const types = selectedTypes();
+    const active = clearOnStartup.checked && types.length > 0;
+    clearOnStartupWarning.hidden = !active;
+    if (active) {
+      const items = formatList(types.map(dataTypeLabel));
+      const warning = [Localizer.t("options_clearonstartup_warning", [items, periodLabel()], "")];
+      // ログアウトしうる項目を選んでいるときだけ、その注意を足す。
+      if (types.some((type) => ["cookies", "localStorage", "indexedDB"].includes(type))) {
+        warning.push(getLabel("popup_startup_logout", "You may be signed out of websites."));
+      }
+      clearOnStartupWarning.textContent = warning.join(" ");
     }
-    clearOnStartupWarning.hidden = !clearOnStartup.checked;
+    // 起動時削除も手動と同じ期間を使うため、古いデータが残ることを示す。
+    // Firefox が期間を無視する項目は、全期間が消えることを項目名で示す。
+    const limited = active && currentSettings.timePeriod !== "everything";
+    startupRange.hidden = !limited;
+    if (limited) {
+      const ignored = periodIgnoredTypes(types, currentSettings.timePeriod);
+      if (ignored.length === 0) {
+        startupRange.textContent = Localizer.t("popup_startup_range", [periodLabel()], "");
+      } else if (ignored.length === types.length) {
+        startupRange.textContent = itemsMessage("popup_firefox_period_ignored", ignored);
+      } else {
+        startupRange.textContent = Localizer.t(
+          "popup_startup_range_except",
+          [periodLabel(), formatList(ignored.map(dataTypeLabel))],
+          ""
+        );
+      }
+    }
+
+    const notes = [clearOnStartupWarning, startupRange].filter((note) => !note.hidden).map((note) => note.id);
+    if (notes.length > 0) {
+      clearOnStartup.setAttribute("aria-describedby", notes.join(" "));
+    } else {
+      clearOnStartup.removeAttribute("aria-describedby");
+    }
   }
 
   function render(settings) {
@@ -137,7 +267,7 @@ Localizer.applyDocumentLang();
     }
 
     settingsSavePending = true;
-    cancelConfirmTimer();
+    resultNote.hidden = true;
     setClearButtonStateExtended("idle");
     let failed = false;
     try {
@@ -155,7 +285,8 @@ Localizer.applyDocumentLang();
       failed = true;
       console.warn("Clean Start settings reload failed:", error?.message || error);
     } finally {
-      settingsError.hidden = !failed;
+      // 読込に失敗した場合は専用表示に任せる。
+      settingsError.hidden = !failed || !loadError.hidden;
       settingsSavePending = false;
       updateControlAvailability();
     }
@@ -179,25 +310,17 @@ Localizer.applyDocumentLang();
 
   function sendRuntimeMessageOnce(message) {
     return new Promise((resolve) => {
-      let settled = false;
       const timer = setTimeout(() => {
-        if (settled) return;
-        settled = true;
         resolve({ ok: false, error: "timeout" });
       }, SEND_MESSAGE_TIMEOUT_MS);
 
       chrome.runtime.sendMessage(message, (response) => {
-        if (settled) return;
-        settled = true;
         clearTimeout(timer);
-        if (chrome.runtime.lastError) {
-          resolve({
-            ok: false,
-            error: chrome.runtime.lastError.message
-          });
-          return;
-        }
-        resolve(response || { ok: true });
+        // 時間切れの後に届いた応答でも lastError は読む（未確認エラーの警告を出さないため）。
+        const lastError = chrome.runtime.lastError;
+        resolve(lastError
+          ? { ok: false, error: lastError.message }
+          : response || { ok: true });
       });
     });
   }
@@ -224,26 +347,76 @@ Localizer.applyDocumentLang();
   }
 
   // ---- 2 段階 Clear UI ----
-  // idle → confirming（5秒タイマー）→ もう一度押せば busy → done → idle
-  const CONFIRM_TIMEOUT_MS = 5000;
-  let confirmTimeoutId = null;
+  // idle → confirming → もう一度押せば busy → done → idle（失敗は error、応答の時間切れは timeout）
+  // 確認は時間切れにせず、「やめる」・Escape・設定変更で解除する。
+  // ダブルクリックが確認を素通りしないよう、直後の2回目は無視する。
+  const CONFIRM_GUARD_MS = 500;
+  let confirmingSince = 0;
+  let doneTimerId = null;
+
+  function announce(state) {
+    if (state === "idle") {
+      clearStatus.textContent = "";
+      return;
+    }
+    const notes = [historyKept, cautionNote, periodIgnoredNote, skippedNote]
+      .filter((note) => !note.hidden)
+      .map((note) => note.textContent);
+    let detail = [];
+    if (state === "confirming") {
+      detail = [barSummary.textContent, ...Array.from(selectionTags.children, (tag) => tag.textContent), ...notes];
+    } else if (state === "done" && !resultNote.hidden) {
+      detail = [resultNote.textContent];
+    } else if (state === "error" || state === "timeout") {
+      detail = [failureText.textContent];
+    }
+    clearStatus.textContent = [labels[state], ...detail].join(", ");
+  }
 
   function setClearButtonStateExtended(state) {
+    // 時間切れは処理が続いている可能性があるため、ポップアップを開き直すまで解除しない。
+    if (clearButton.dataset.state === "timeout") {
+      updateControlAvailability();
+      return;
+    }
+    // 完了表示の戻しタイマーが、後の確認や削除を idle に戻さないようにする。
+    clearTimeout(doneTimerId);
+    const cancelHadFocus = document.activeElement === cancelButton;
     clearButton.dataset.state = state;
     updateControlAvailability();
-
-    if (state === "confirming") {
-      clearLabel.textContent = getLabel("popup_confirm", "Tap again to clear");
-    } else {
-      clearLabel.textContent = labels[state] || labels.idle;
+    clearLabel.textContent = labels[state] || labels.idle;
+    cancelButton.hidden = state !== "confirming";
+    // 時間切れは処理が続いている可能性があるため、ボタンからの再試行は受け付けない。
+    clearButton.setAttribute("aria-disabled", String(state === "timeout"));
+    failurePanel.hidden = state !== "error" && state !== "timeout";
+    failureText.textContent = state === "timeout"
+      ? getLabel("popup_timeout_detail", "Clearing may still be running.")
+      : getLabel("popup_failed_detail", "Some data may already be deleted.");
+    if (cancelHadFocus && cancelButton.hidden && !clearButton.disabled) {
+      clearButton.focus();
+    }
+    announce(state);
+    // 結果と失敗の説明は固定バーの直下にあるため、見える位置まで戻す。
+    if (state === "done" || state === "error" || state === "timeout") {
+      window.scrollTo(0, 0);
     }
   }
 
-  function cancelConfirmTimer() {
-    if (confirmTimeoutId !== null) {
-      window.clearTimeout(confirmTimeoutId);
-      confirmTimeoutId = null;
+  // Service Worker が実際に使った内容だけから作る。進行中の削除に合流すると、画面の設定とは異なりうる。
+  function describeResult({ dataToRemove, timePeriod }) {
+    if (!Array.isArray(dataToRemove) || !timePeriod) {
+      return getLabel("popup_done_unknown", "Clearing finished.");
     }
+    if (dataToRemove.length === 0) {
+      return getLabel("popup_done_nothing", "No data was deleted.");
+    }
+    const items = formatList(dataToRemove.map(dataTypeLabel));
+    const result = [Localizer.t("popup_done_result", [items, periodLabel(timePeriod)], "")];
+    const ignored = periodIgnoredTypes(dataToRemove, timePeriod);
+    if (ignored.length > 0) {
+      result.push(itemsMessage("popup_done_period_ignored", ignored));
+    }
+    return result.join(" ");
   }
 
   async function performActualClear() {
@@ -257,51 +430,57 @@ Localizer.applyDocumentLang();
         // SW 側の showErrorBadge は popup を開いた時点で消える契約のため、
         // popup を開いたまま失敗したケースはここでしか気付けない。
         console.warn("Clean Start clear failed:", result?.error || "Unknown error");
-        setClearButtonStateExtended("error");
+        setClearButtonStateExtended(result?.error === "timeout" ? "timeout" : "error");
         return;
       }
 
+      // ボタンは待機へ戻すが、結果は次の設定変更か確認まで残す。
+      resultNote.textContent = describeResult(result);
+      resultNote.hidden = false;
       setClearButtonStateExtended("done");
-      window.setTimeout(() => setClearButtonStateExtended("idle"), CLEAR_DONE_DISPLAY_MS);
+      doneTimerId = window.setTimeout(() => setClearButtonStateExtended("idle"), CLEAR_DONE_DISPLAY_MS);
     } catch (error) {
       console.warn("Clean Start clear failed:", error?.message || error);
       setClearButtonStateExtended("error");
     }
   }
 
-  async function handleClearClick() {
+  async function handleClearClick(event) {
     if (!settingsReady || settingsSavePending) {
       return;
     }
     const currentState = clearButton.dataset.state;
 
     if (currentState === "confirming") {
-      cancelConfirmTimer();
+      if (event.detail > 1 || performance.now() - confirmingSince < CONFIRM_GUARD_MS) {
+        return;
+      }
       await performActualClear();
       return;
     }
 
-    if (currentState === "busy" || currentState === "done") {
+    if (["busy", "done", "timeout"].includes(currentState) || selectedTypes().length === 0) {
       return;
     }
 
-    // idle → confirming に遷移し、CONFIRM_TIMEOUT_MS で自動 idle 復帰。
+    resultNote.hidden = true;
+    confirmingSince = performance.now();
     setClearButtonStateExtended("confirming");
-    cancelConfirmTimer();
-    confirmTimeoutId = window.setTimeout(() => {
-      setClearButtonStateExtended("idle");
-      confirmTimeoutId = null;
-    }, CONFIRM_TIMEOUT_MS);
   }
 
   async function loadSettingsIntoPopup() {
     // background SW の onInstalled で ensureDefaults() 済み。popup は load() のみ。
     try {
       const settings = await CleanStartSettings.load();
+      delete popupShell.dataset.loadFailed;
+      loadError.hidden = true;
       render(settings);
     } catch (error) {
       settingsReady = false;
-      settingsError.hidden = false;
+      // 空の設定欄を見せず、専用表示と再読み込みだけを出す。
+      popupShell.dataset.loadFailed = "true";
+      loadError.hidden = false;
+      settingsError.hidden = true;
       updateControlAvailability();
       throw error;
     }
@@ -337,6 +516,11 @@ Localizer.applyDocumentLang();
     if (settingsSavePending || Date.now() < selfWriteSuppressUntil) {
       return;
     }
+    resultNote.hidden = true;
+    // 確認中に対象が変わったら、確認をやり直させる。
+    if (clearButton.dataset.state === "confirming") {
+      setClearButtonStateExtended("idle");
+    }
     loadSettingsIntoPopup().catch((error) => {
       console.warn("Clean Start storage sync failed:", error?.message || error);
     });
@@ -361,6 +545,48 @@ Localizer.applyDocumentLang();
   chrome.storage.onChanged.addListener(handleStorageChange);
 
   clearButton.addEventListener("click", safeAsync(handleClearClick));
+  // Enter の押しっぱなしで確認と実行が続けて走らないようにする。
+  clearButton.addEventListener("keydown", (event) => {
+    if (event.repeat && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+    }
+  });
+  cancelButton.addEventListener("click", () => setClearButtonStateExtended("idle"));
+  document.addEventListener("keydown", (event) => {
+    // 問い合わせダイアログ内の Escape は、ダイアログを閉じる操作に任せる。
+    const inDialog = event.composedPath().some((node) => node.tagName === "DIALOG");
+    if (event.key === "Escape" && !inDialog && clearButton.dataset.state === "confirming") {
+      event.preventDefault();
+      setClearButtonStateExtended("idle");
+    }
+  });
+  // 固定バーの高さは状態と言語で変わる。フォーカスした項目が裏に隠れないよう余白を合わせる。
+  const actionBar = document.querySelector(".action-bar");
+  new ResizeObserver(() => {
+    document.documentElement.style.scrollPaddingTop = `${actionBar.offsetHeight + 12}px`;
+  }).observe(actionBar);
+  chooseDataButton.addEventListener("click", () => {
+    const first = removeInputs.find((input) => !input.disabled);
+    document.getElementById("remove-list").closest("section").scrollIntoView({ block: "start" });
+    first?.focus({ preventScroll: true });
+  });
+  selectAllButton.addEventListener("click", safeAsync(async () => {
+    const value = removeInputs.map((input) => input.value).filter((type) => !unsupportedTypes.has(type));
+    await saveSettings(() => CleanStartSettings.setDataToRemove(value));
+  }));
+  selectNoneButton.addEventListener("click", safeAsync(async () => {
+    await saveSettings(() => CleanStartSettings.setDataToRemove([]));
+  }));
+  reloadButton.addEventListener("click", () => location.reload());
+  contactButton.addEventListener("click", () => {
+    // 共通フッターの問い合わせダイアログを開く。定義が遅れた場合は、フッターのボタンの代替処理に任せる。
+    const footer = document.querySelector("kagayoi-support-footer");
+    if (typeof footer?.popup?.open === "function") {
+      footer.popup.open(contactButton);
+    } else {
+      footer?.shadowRoot?.querySelector(".contact")?.click();
+    }
+  });
   autorefresh.addEventListener("change", safeAsync(async (event) => {
     const value = event.target.checked;
     await saveSettings(() => CleanStartSettings.setFlag("autorefresh", value));

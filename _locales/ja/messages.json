@@ -3,19 +3,13 @@
     "message": "Clean Start"
   },
   "app_description": {
-    "message": "Chrome の履歴、キャッシュ、Cookie、サイト保存データを細かく選んで削除できる拡張機能です。"
-  },
-  "popup_brand_subtitle": {
-    "message": "履歴とキャッシュのクリーナー"
-  },
-  "popup_hint": {
-    "message": "現在の Chrome プロファイル内の閲覧データをワンクリックで整理します。"
+    "message": "ブラウザーの履歴、キャッシュ、Cookie、サイト保存データを細かく選んで削除できる拡張機能です。"
   },
   "popup_clear": {
     "message": "削除する"
   },
   "popup_confirm": {
-    "message": "もう一度タップで削除"
+    "message": "もう一度押すと削除"
   },
   "popup_clearing": {
     "message": "削除中…"
@@ -24,16 +18,59 @@
     "message": "完了"
   },
   "popup_clear_failed": {
-    "message": "失敗しました - タップで再試行"
+    "message": "失敗 - もう一度確認する"
+  },
+  "popup_timeout": {
+    "message": "時間がかかっています"
+  },
+  "popup_failed_detail": {
+    "message": "削除を完了できませんでした。一部は削除済みの可能性があります。もう一度確認して再試行し、失敗が続く場合はお問い合わせください。"
+  },
+  "popup_timeout_detail": {
+    "message": "まだ処理中の可能性があります。すぐには再試行せず、しばらく待ってからポップアップを開き直してください。"
+  },
+  "popup_done_result": {
+    "message": "$PERIOD$の$ITEMS$を削除しました。",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      },
+      "period": {
+        "content": "$2"
+      }
+    }
+  },
+  "popup_done_period_ignored": {
+    "message": "$ITEMS$は、期間にかかわらずすべて削除しました。",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_done_unknown": {
+    "message": "削除の処理が完了しました。"
+  },
+  "popup_done_nothing": {
+    "message": "削除したデータはありません。"
+  },
+  "popup_list_locale": {
+    "message": "ja"
   },
   "popup_settings_failed": {
     "message": "設定の保存・読み込みに失敗しました。ポップアップを開き直して、保存済みの設定を確認してください。"
   },
+  "popup_load_failed": {
+    "message": "設定を読み込めませんでした。再読み込みしてください。"
+  },
+  "popup_reload": {
+    "message": "再読み込み"
+  },
   "popup_current_settings": {
-    "message": "現在の削除対象"
+    "message": "現在の設定"
   },
   "popup_current_hint": {
-    "message": "下の「削除する」を押すと、この設定で削除します。"
+    "message": "「削除する」を押すと、この設定で削除します。"
   },
   "popup_selected_data": {
     "message": "削除する項目"
@@ -41,20 +78,111 @@
   "popup_nothing_selected": {
     "message": "何も選択されていません"
   },
+  "popup_cancel": {
+    "message": "やめる"
+  },
+  "popup_choose_data": {
+    "message": "削除する項目を選ぶ"
+  },
+  "popup_select_all": {
+    "message": "すべて選択"
+  },
+  "popup_select_none": {
+    "message": "すべて解除"
+  },
+  "popup_history_kept": {
+    "message": "閲覧履歴は残ります。"
+  },
+  "popup_caution_db": {
+    "message": "⚠ の項目を含むため、作業途中のデータが消えることがあります。"
+  },
+  "popup_firefox_period_ignored_item": {
+    "message": "Firefox では、期間にかかわらずすべて削除します。"
+  },
+  "popup_firefox_period_ignored": {
+    "message": "$ITEMS$は、期間にかかわらずすべて削除します。",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_firefox_all_time_only": {
+    "message": "Firefox では、期間が「全期間」のときだけ削除できます。"
+  },
+  "popup_firefox_all_time_only_skipped": {
+    "message": "$ITEMS$は全期間のときだけ削除できるため、削除しません。",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_startup_range": {
+    "message": "起動時も対象期間（$PERIOD$）の分だけを削除します。それより古いデータは残ります。",
+    "placeholders": {
+      "period": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_startup_range_except": {
+    "message": "起動時も対象期間（$PERIOD$）の分だけを削除しますが、$ITEMS$は期間にかかわらずすべて削除します。",
+    "placeholders": {
+      "period": {
+        "content": "$1"
+      },
+      "items": {
+        "content": "$2"
+      }
+    }
+  },
+  "popup_startup_logout": {
+    "message": "各サイトからログアウトされることがあります。"
+  },
+  "popup_autorefresh_note": {
+    "message": "入力中の内容は失われることがあります。"
+  },
+  "popup_details": {
+    "message": "詳しく"
+  },
+  "popup_group_history": {
+    "message": "履歴"
+  },
+  "popup_group_sites": {
+    "message": "ログイン・サイト設定"
+  },
+  "popup_group_temp": {
+    "message": "一時ファイル"
+  },
+  "popup_group_apps": {
+    "message": "アプリの保存データ"
+  },
+  "popup_period_warning": {
+    "message": "期間どおりに消えない項目があります"
+  },
   "options_common": {
     "message": "共通設定"
   },
   "options_common_1": {
-    "message": "削除後に全 HTTP タブを自動で再読み込みする"
+    "message": "削除後に、開いているWebページをすべて自動で再読み込みする"
   },
   "options_common_2": {
-    "message": "Chrome起動時に削除する"
+    "message": "ブラウザー起動時に削除する"
   },
   "options_clearonstartup_warning": {
-    "message": "注意: 有効にすると Chrome 起動のたびに、選択したすべてのデータが自動削除されます。各サイトからログアウトされ、セッション情報が失われることがあります。"
+    "message": "注意: ブラウザーを起動するたびに、確認なしで自動削除します。対象: $ITEMS$（$PERIOD$）",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      },
+      "period": {
+        "content": "$2"
+      }
+    }
   },
   "options_remove": {
-    "message": "削除対象データ"
+    "message": "削除する項目"
   },
   "options_time_period": {
     "message": "対象期間"
@@ -72,7 +200,7 @@
     "message": "4週間以内"
   },
   "options_everything": {
-    "message": "すべて"
+    "message": "全期間"
   },
   "options_remove_cache": {
     "message": "キャッシュ"
@@ -80,11 +208,17 @@
   "options_remove_cache_desc": {
     "message": "画像、CSS、JavaScript など、サイトを速く開くために一時保存されたファイルを削除します。次回の表示は一度だけ少し遅くなることがありますが、ログイン情報や保存した入力内容そのものは通常消えません。"
   },
+  "options_remove_cache_impact": {
+    "message": "再取得のみ。次の表示が少し遅くなります"
+  },
   "options_remove_cache_storage": {
-    "message": "Cache Storage"
+    "message": "オフライン用データ（Cache Storage）"
   },
   "options_remove_cache_storage_desc": {
     "message": "主に PWA や最近の Web アプリが、オフライン表示や高速化のために保存したキャッシュ領域を削除します。通常のブックマークや保存済みパスワードは消えませんが、サイトによってはオフラインデータや再利用用のリソースをもう一度取得し直します。"
+  },
+  "options_remove_cache_storage_impact": {
+    "message": "オフライン表示用のデータを取り直します"
   },
   "options_remove_cookies": {
     "message": "Cookie"
@@ -92,11 +226,17 @@
   "options_remove_cookies_desc": {
     "message": "ログイン状態、サイトごとの設定、カート情報、セッション情報などを保存している Cookie を削除します。これを消すとサイトからログアウトされたり、言語設定や表示設定が初期化されたりすることがあります。保存済みパスワードそのものは、この項目では削除されません。"
   },
+  "options_remove_cookies_impact": {
+    "message": "多くのサイトからログアウトします"
+  },
   "options_remove_downloads": {
     "message": "ダウンロード履歴"
   },
   "options_remove_downloads_desc": {
-    "message": "Chrome のダウンロード履歴一覧だけを削除します。PC に保存された実際のファイル本体は削除しません。『ダウンロードした記録だけを消したい』場合の項目です。"
+    "message": "ブラウザーのダウンロード履歴一覧だけを削除します。PC に保存された実際のファイル本体は削除しません。『ダウンロードした記録だけを消したい』場合の項目です。"
+  },
+  "options_remove_downloads_impact": {
+    "message": "一覧だけ消え、ファイルは残ります"
   },
   "options_remove_fsys": {
     "message": "ファイルシステム"
@@ -104,11 +244,17 @@
   "options_remove_fsys_desc": {
     "message": "一部の古いサイトや Web アプリが、ブラウザ内に保存していたファイルシステム系データを削除します。通常のローカルファイルや、PC 上のドキュメントを直接消すものではありません。現在では影響するケースはかなり少なめです。"
   },
+  "options_remove_fsys_impact": {
+    "message": "一部の古いWebアプリの保存データが消えます"
+  },
   "options_remove_forms": {
     "message": "フォームデータ"
   },
   "options_remove_forms_desc": {
     "message": "フォームに入力した名前、住所、検索語句などの候補履歴を削除します。フォーム入力時のサジェストが減りますが、保存済みパスワードそのものや現在のログイン状態を直接消す項目ではありません。"
+  },
+  "options_remove_forms_impact": {
+    "message": "入力候補が消えます"
   },
   "options_remove_history": {
     "message": "閲覧履歴"
@@ -116,23 +262,35 @@
   "options_remove_history_desc": {
     "message": "閲覧したページの履歴を削除します。アドレスバーの候補や履歴画面に出る訪問記録が減ります。開いているタブそのものは閉じませんが、あとから『どのページを見たか』を辿りにくくなります。"
   },
+  "options_remove_history_impact": {
+    "message": "訪問記録とアドレスバーの候補が消えます"
+  },
   "options_remove_db": {
-    "message": "Indexed DB"
+    "message": "アプリのデータベース（IndexedDB）"
   },
   "options_remove_db_desc": {
     "message": "Web アプリが大きめのデータをブラウザ内に保存するために使う IndexedDB を削除します。オフラインデータ、作業途中の情報、サイト内の一時保存内容が消えることがあります。サイトによっては再ログインや再同期が必要になります。"
   },
+  "options_remove_db_impact": {
+    "message": "作業途中のデータが消えることがあります"
+  },
   "options_remove_storage": {
-    "message": "Local Storage"
+    "message": "サイトの設定データ（Local Storage）"
   },
   "options_remove_storage_desc": {
     "message": "サイトがブラウザに保存した小さな設定データや状態情報を削除します。テーマ設定、表示設定、簡易的なログイン状態、入力途中の値などが初期化されることがあります。"
   },
+  "options_remove_storage_impact": {
+    "message": "サイトの設定が初期化されることがあります"
+  },
   "options_remove_service_workers": {
-    "message": "Service Workers"
+    "message": "バックグラウンド処理（Service Worker）"
   },
   "options_remove_service_workers_desc": {
     "message": "サイトがバックグラウンド更新、通知、オフライン動作などに使う Service Worker の登録を削除します。多くのサイトでは次回アクセス時に再登録されますが、一時的に通知やオフライン機能が効かなくなったり、Web アプリが再初期化されたりすることがあります。"
+  },
+  "options_remove_service_workers_impact": {
+    "message": "通知やオフライン機能が一時的に止まります"
   },
   "languageAuto": {
     "message": "自動（ブラウザ）"

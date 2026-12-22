@@ -3,19 +3,13 @@
     "message": "Clean Start"
   },
   "app_description": {
-    "message": "Effacez l’historique, le cache, les cookies et les données de sites de Chrome grâce à des options configurables."
-  },
-  "popup_brand_subtitle": {
-    "message": "Nettoyeur d’historique et de cache"
-  },
-  "popup_hint": {
-    "message": "Effacez les données de navigation du profil actuel en un seul clic."
+    "message": "Effacez l’historique, le cache, les cookies et les données de sites du navigateur grâce à des options configurables."
   },
   "popup_clear": {
     "message": "Effacer"
   },
   "popup_confirm": {
-    "message": "Appuyez à nouveau pour confirmer"
+    "message": "Cliquez à nouveau pour confirmer"
   },
   "popup_clearing": {
     "message": "Effacement…"
@@ -24,34 +18,168 @@
     "message": "Terminé"
   },
   "popup_clear_failed": {
-    "message": "Échec - appuyez pour réessayer"
+    "message": "Échec - confirmer à nouveau"
+  },
+  "popup_timeout": {
+    "message": "Plus long que prévu"
+  },
+  "popup_failed_detail": {
+    "message": "L’effacement n’a pas abouti. Une partie des données a peut-être déjà été supprimée. Confirmez à nouveau pour réessayer et, si l’échec persiste, contactez le support."
+  },
+  "popup_timeout_detail": {
+    "message": "L’effacement est peut-être encore en cours. Ne réessayez pas tout de suite ; patientez, puis rouvrez cette fenêtre."
+  },
+  "popup_done_result": {
+    "message": "Supprimé ($PERIOD$) : $ITEMS$.",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      },
+      "period": {
+        "content": "$2"
+      }
+    }
+  },
+  "popup_done_period_ignored": {
+    "message": "Supprimé en totalité, quelle que soit la période\u00a0: $ITEMS$.",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_done_unknown": {
+    "message": "L’effacement est terminé."
+  },
+  "popup_done_nothing": {
+    "message": "Aucune donnée n’a été supprimée."
+  },
+  "popup_list_locale": {
+    "message": "fr"
   },
   "popup_settings_failed": {
     "message": "Les paramètres n’ont pas pu être enregistrés ou chargés. Rouvrez cette fenêtre contextuelle pour vérifier les paramètres enregistrés."
   },
+  "popup_load_failed": {
+    "message": "Impossible de charger les paramètres. Veuillez recharger."
+  },
+  "popup_reload": {
+    "message": "Recharger"
+  },
   "popup_current_settings": {
-    "message": "Cible d’effacement actuelle"
+    "message": "Paramètres actuels"
   },
   "popup_current_hint": {
     "message": "Ces paramètres seront utilisés lorsque vous appuierez sur Effacer."
   },
   "popup_selected_data": {
-    "message": "Données effacées"
+    "message": "Données à effacer"
   },
   "popup_nothing_selected": {
     "message": "Aucune sélection"
+  },
+  "popup_cancel": {
+    "message": "Annuler"
+  },
+  "popup_choose_data": {
+    "message": "Choisir les données à supprimer"
+  },
+  "popup_select_all": {
+    "message": "Tout sélectionner"
+  },
+  "popup_select_none": {
+    "message": "Tout désélectionner"
+  },
+  "popup_history_kept": {
+    "message": "L’historique de navigation sera conservé."
+  },
+  "popup_caution_db": {
+    "message": "Les éléments marqués ⚠ peuvent effacer un travail en cours enregistré par des sites."
+  },
+  "popup_firefox_period_ignored_item": {
+    "message": "Sous Firefox, tout est supprimé, quelle que soit la période."
+  },
+  "popup_firefox_period_ignored": {
+    "message": "Supprimé en totalité, quelle que soit la période\u00a0: $ITEMS$.",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_firefox_all_time_only": {
+    "message": "Sous Firefox, la suppression n’est possible qu’avec la période «\u00a0Toute la période\u00a0»."
+  },
+  "popup_firefox_all_time_only_skipped": {
+    "message": "Suppression possible uniquement avec «\u00a0Toute la période\u00a0», donc non supprimé\u00a0: $ITEMS$.",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_startup_range": {
+    "message": "Au démarrage, seules les données de la période ($PERIOD$) sont supprimées. Les plus anciennes sont conservées.",
+    "placeholders": {
+      "period": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_startup_range_except": {
+    "message": "Au démarrage, seules les données de la période ($PERIOD$) sont supprimées, sauf celles-ci, supprimées en totalité\u00a0: $ITEMS$.",
+    "placeholders": {
+      "period": {
+        "content": "$1"
+      },
+      "items": {
+        "content": "$2"
+      }
+    }
+  },
+  "popup_startup_logout": {
+    "message": "Vous risquez d’être déconnecté des sites web."
+  },
+  "popup_autorefresh_note": {
+    "message": "Ce que vous saisissez dans ces pages peut être perdu."
+  },
+  "popup_details": {
+    "message": "Détails"
+  },
+  "popup_group_history": {
+    "message": "Historiques"
+  },
+  "popup_group_sites": {
+    "message": "Connexions et réglages des sites"
+  },
+  "popup_group_temp": {
+    "message": "Fichiers temporaires"
+  },
+  "popup_group_apps": {
+    "message": "Données enregistrées par les applications web"
+  },
+  "popup_period_warning": {
+    "message": "Certaines données ne suivent pas la période"
   },
   "options_common": {
     "message": "Paramètres communs"
   },
   "options_common_1": {
-    "message": "Recharger automatiquement tous les onglets HTTP après l’effacement"
+    "message": "Recharger automatiquement toutes les pages web ouvertes après l’effacement"
   },
   "options_common_2": {
-    "message": "Effacer automatiquement au démarrage de Chrome"
+    "message": "Effacer automatiquement au démarrage du navigateur"
   },
   "options_clearonstartup_warning": {
-    "message": "Avertissement : si vous activez cette option, tous les types de données sélectionnés seront effacés automatiquement à chaque démarrage de Chrome. Vous risquez d’être déconnecté des sites web et de perdre des données de session."
+    "message": "Avertissement\u00a0: à chaque démarrage du navigateur, ces données sont supprimées sans confirmation : $ITEMS$ ($PERIOD$)",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      },
+      "period": {
+        "content": "$2"
+      }
+    }
   },
   "options_remove": {
     "message": "Données à effacer"
@@ -72,19 +200,25 @@
     "message": "4 dernières semaines"
   },
   "options_everything": {
-    "message": "Tout"
+    "message": "Toute la période"
   },
   "options_remove_cache": {
     "message": "Cache"
   },
   "options_remove_cache_desc": {
-    "message": "Supprime les fichiers temporaires, comme les images, le CSS et le JavaScript, que Chrome a enregistrés pour accélérer le chargement des sites. Les pages peuvent se charger un peu plus lentement la prochaine fois, mais vos connexions et les données de formulaire enregistrées sont généralement conservées."
+    "message": "Supprime les fichiers temporaires, comme les images, le CSS et le JavaScript, que le navigateur a enregistrés pour accélérer le chargement des sites. Les pages peuvent se charger un peu plus lentement la prochaine fois, mais vos connexions et les données de formulaire enregistrées sont généralement conservées."
+  },
+  "options_remove_cache_impact": {
+    "message": "Simple retéléchargement ; prochain chargement un peu plus lent"
   },
   "options_remove_cache_storage": {
-    "message": "Cache Storage"
+    "message": "Données hors connexion (Cache Storage)"
   },
   "options_remove_cache_storage_desc": {
     "message": "Supprime les données Cache Storage utilisées par les applications web modernes et les PWA pour fonctionner hors connexion et se charger plus vite. Cela ne supprime ni les favoris ni les mots de passe enregistrés, mais certains sites devront peut-être télécharger de nouveau leurs ressources ou recréer leurs données hors connexion."
+  },
+  "options_remove_cache_storage_impact": {
+    "message": "Les copies hors connexion sont retéléchargées"
   },
   "options_remove_cookies": {
     "message": "Cookies"
@@ -92,17 +226,26 @@
   "options_remove_cookies_desc": {
     "message": "Supprime les cookies qui conservent les sessions de connexion, les préférences des sites, le contenu du panier et d’autres données similaires. Vous risquez d’être déconnecté de sites web ou de voir leurs paramètres réinitialisés. Les mots de passe enregistrés eux-mêmes ne sont pas supprimés."
   },
+  "options_remove_cookies_impact": {
+    "message": "Vous déconnecte de nombreux sites"
+  },
   "options_remove_downloads": {
     "message": "Téléchargements"
   },
   "options_remove_downloads_desc": {
-    "message": "Efface uniquement la liste de l’historique des téléchargements de Chrome. Les fichiers enregistrés sur votre ordinateur ne sont pas supprimés."
+    "message": "Efface uniquement la liste de l’historique des téléchargements du navigateur. Les fichiers enregistrés sur votre ordinateur ne sont pas supprimés."
+  },
+  "options_remove_downloads_impact": {
+    "message": "Efface la liste ; les fichiers restent"
   },
   "options_remove_fsys": {
     "message": "Systèmes de fichiers"
   },
   "options_remove_fsys_desc": {
-    "message": "Supprime les données de sites créées par les anciennes API de système de fichiers du navigateur. Vos fichiers locaux et documents habituels ne sont pas supprimés. Dans les versions récentes de Chrome, seules quelques anciennes applications web sont concernées."
+    "message": "Supprime les données de sites créées par les anciennes API de système de fichiers du navigateur. Vos fichiers locaux et documents habituels ne sont pas supprimés. Dans les navigateurs récents, seules quelques anciennes applications web sont concernées."
+  },
+  "options_remove_fsys_impact": {
+    "message": "Efface les données de certaines anciennes applications web"
   },
   "options_remove_forms": {
     "message": "Données de formulaires"
@@ -110,29 +253,44 @@
   "options_remove_forms_desc": {
     "message": "Supprime les suggestions de formulaires enregistrées, comme les noms, les adresses et les valeurs saisies précédemment. Il peut y avoir moins de suggestions de saisie automatique, mais vos mots de passe enregistrés et vos sessions de connexion actuelles ne sont pas supprimés directement."
   },
+  "options_remove_forms_impact": {
+    "message": "Les suggestions de saisie disparaissent"
+  },
   "options_remove_history": {
     "message": "Historique"
   },
   "options_remove_history_desc": {
     "message": "Supprime les enregistrements des pages visitées dans la période sélectionnée. Les suggestions de la barre d’adresse et la page Historique perdront ces entrées. Vos onglets actuels ne sont pas fermés."
   },
+  "options_remove_history_impact": {
+    "message": "Les visites et suggestions d’adresses disparaissent"
+  },
   "options_remove_db": {
-    "message": "Indexed DB"
+    "message": "Bases de données d’applications (IndexedDB)"
   },
   "options_remove_db_desc": {
     "message": "Supprime les bases de données IndexedDB créées par les sites web et les applications web. Cela peut effacer des données hors connexion, l’état mis en cache d’applications ou des données de travail en cours que certains sites stockent localement. Vous devrez peut-être vous reconnecter ou laisser le site se resynchroniser."
   },
+  "options_remove_db_impact": {
+    "message": "Un travail en cours peut être perdu"
+  },
   "options_remove_storage": {
-    "message": "Local Storage"
+    "message": "Réglages des sites (Local Storage)"
   },
   "options_remove_storage_desc": {
     "message": "Efface les données Local Storage enregistrées par les sites web, comme de petits paramètres, des préférences d’interface et des états de session légers. Certains sites peuvent réinitialiser leurs options d’affichage ou oublier l’état stocké localement."
   },
+  "options_remove_storage_impact": {
+    "message": "Les réglages des sites peuvent être réinitialisés"
+  },
   "options_remove_service_workers": {
-    "message": "Service Workers"
+    "message": "Tâches en arrière-plan (Service Workers)"
   },
   "options_remove_service_workers_desc": {
     "message": "Supprime les enregistrements de Service Worker que les sites utilisent pour les mises à jour en arrière-plan, les notifications et le fonctionnement hors connexion. De nombreux sites les recréeront lors de la prochaine visite, mais les fonctions hors connexion, les notifications push ou l’état de l’application devront peut-être être réinitialisés."
+  },
+  "options_remove_service_workers_impact": {
+    "message": "Notifications et mode hors connexion interrompus un moment"
   },
   "languageAuto": {
     "message": "Automatique (navigateur)"
@@ -147,6 +305,6 @@
     "message": "Contacter le support"
   },
   "kagayoiSupportRate": {
-    "message": "Évaluez-nous !"
+    "message": "Évaluez-nous\u00a0!"
   }
 }

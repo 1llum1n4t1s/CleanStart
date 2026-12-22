@@ -14,7 +14,7 @@
   --surface-inset: #f4f4f5;
   --border: #e4e4e7;
   --border-strong: #d4d4d8;
-  --divider: #ececef;
+  --control-border: #71717a; /* 操作部品の境界 (3:1 以上) */
 
   --ink: #0a0a0c;          /* 主要テキスト (本文の見出し) */
   --ink-body: #18181b;     /* 本文 */
@@ -27,7 +27,7 @@
   --accent-strong-text: #1e3a8a;
   --on-accent: #ffffff;
 
-  --warn: #b45309;
+  --warn: #92400e;
   --warn-bg: #fef3c7;
   --warn-border: #fcd34d;
 
@@ -35,10 +35,9 @@
   --confirm-hover: #b91c1c;
 
   --success: #15803d;
+  --on-state: #ffffff;
 
-  --star: #ca8a04;
-
-  --focus-ring: 0 0 0 3px rgba(30, 64, 175, 0.32);
+  --focus: #1e40af;
   --shadow-card: none;
 
   /* ---- Tokens (size / motion) ---------------------------------------- */
@@ -51,6 +50,11 @@
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+
+  --text-sm: 12px;
+  --text-md: 14px;
+  --text-lg: 17px;
+  --text-xl: 22px;
 
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --dur: 160ms;
@@ -81,12 +85,11 @@
     --surface-inset: #1c1c22;
     --border: #27272a;
     --border-strong: #3f3f46;
-    --divider: #1f1f24;
 
     --ink: #fafafa;
     --ink-body: #f4f4f5;
     --ink-muted: #a1a1aa;
-    --ink-faint: #71717a;
+    --ink-faint: #8f8f99;
 
     --accent: #60a5fa;
     --accent-hover: #93c5fd;
@@ -102,10 +105,9 @@
     --confirm-hover: #fca5a5;
 
     --success: #34d399;
+    --on-state: #0a0a0c;
 
-    --star: #facc15;
-
-    --focus-ring: 0 0 0 3px rgba(96, 165, 250, 0.45);
+    --focus: #93c5fd;
     --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
   }
 }
@@ -115,6 +117,9 @@
    ===================================================================== */
 * { box-sizing: border-box; }
 
+/* display を指定する要素でも hidden を効かせる。 */
+[hidden] { display: none !important; }
+
 html, body { margin: 0; padding: 0; }
 
 body {
@@ -123,7 +128,7 @@ body {
   background: var(--bg-grad);
   color: var(--ink-body);
   font-family: var(--font-ui);
-  font-size: 14.5px;
+  font-size: var(--text-md);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -138,10 +143,10 @@ button, input, select, textarea {
 /* タイポ用ベース ------------------------------------------------- */
 h1, h2, h3, p { margin: 0; }
 
-/* Focus は常に視認可能 ------------------------------------------- */
+/* Focus は常に視認可能（outline は強制カラーでも残る） ------------ */
 :focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
 
@@ -155,6 +160,9 @@ h1, h2, h3, p { margin: 0; }
   padding: var(--space-4);
 }
 
+/* 設定を読み込めないときは、操作できない欄を隠して再読み込みだけを見せる。 */
+.popup-shell[data-load-failed] .needs-settings { display: none !important; }
+
 .surface-card {
   position: relative;
   background: var(--surface);
@@ -167,63 +175,45 @@ h1, h2, h3, p { margin: 0; }
    Header
    ===================================================================== */
 .popup-header {
-  padding: var(--space-2) var(--space-1) 0;
+  padding: 0 var(--space-1);
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  align-items: center;
   gap: var(--space-2);
 }
 
-/* 言語切替セレクト（Localizer.mountLanguageSelect が option を生成する） */
-.language-select {
-  flex: 0 0 auto;
-  max-width: 150px;
-  padding: 4px 6px;
-  font: inherit;
-  font-size: 12px;
-  color: var(--ink-body);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-}
+.brand-icon { flex: 0 0 auto; }
 
-.language-select:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
-
-.brand-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.eyebrow {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.brand-copy h1 {
-  font-size: 26px;
+.popup-header h1 {
+  font-size: var(--text-xl);
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.2;
   color: var(--ink);
 }
 
-.header-hint {
-  font-size: 13px;
-  font-weight: 400;
+/* 言語切替セレクト（Localizer.mountLanguageSelect が option を生成する） */
+.language-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 var(--space-1);
+  font-size: var(--text-sm);
   color: var(--ink-muted);
-  line-height: 1.5;
-  max-width: 340px;
+}
+
+.language-select {
+  max-width: 200px;
+  padding: 4px 6px;
+  font: inherit;
+  color: var(--ink-body);
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
 }
 
 /* =====================================================================
-   Action panel (hero clear button + summary)
+   Action panel (summary)
    ===================================================================== */
 .action-panel {
   padding: var(--space-4);
@@ -243,7 +233,7 @@ h1, h2, h3, p { margin: 0; }
   background: var(--accent);
   color: var(--on-accent);
   cursor: pointer;
-  font-size: 17px;
+  font-size: var(--text-lg);
   font-weight: 700;
   letter-spacing: 0.01em;
   transition:
@@ -263,7 +253,7 @@ h1, h2, h3, p { margin: 0; }
   pointer-events: none;
 }
 
-.clear-button:hover:not(:disabled) {
+.clear-button[data-state="idle"]:hover:not(:disabled) {
   background: var(--accent-hover);
 }
 
@@ -271,16 +261,23 @@ h1, h2, h3, p { margin: 0; }
   transform: translateY(1px);
 }
 
-.clear-button:disabled { cursor: progress; }
+.clear-button:disabled { cursor: not-allowed; }
+.clear-button[data-state="busy"]:disabled { cursor: progress; }
+
+.clear-button[data-empty="true"] {
+  background: var(--surface-inset);
+  color: var(--ink-muted);
+  border: 1px dashed var(--control-border);
+}
 
 .clear-button[data-state="busy"] {
   background: var(--ink-muted);
-  color: #fff;
+  color: var(--on-state);
 }
 
 .clear-button[data-state="confirming"] {
   background: var(--confirm);
-  color: #fff;
+  color: var(--on-state);
   animation: pulse-confirm 1.4s ease-in-out infinite;
 }
 
@@ -290,7 +287,7 @@ h1, h2, h3, p { margin: 0; }
 
 .clear-button[data-state="done"] {
   background: var(--success);
-  color: #fff;
+  color: var(--on-state);
   animation: none;
 }
 
@@ -298,8 +295,16 @@ h1, h2, h3, p { margin: 0; }
    自動で idle へ戻さず、ユーザーがタップするまで失敗を残す。 */
 .clear-button[data-state="error"] {
   background: var(--confirm);
-  color: #fff;
+  color: var(--on-state);
   animation: none;
+}
+
+/* 応答の時間切れ。失敗と断定せず、押せない見た目にする。 */
+.clear-button[data-state="timeout"] {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border: 1px solid var(--warn-border);
+  cursor: default;
 }
 
 @keyframes pulse-confirm {
@@ -319,17 +324,94 @@ h1, h2, h3, p { margin: 0; }
   .clear-button[data-state="confirming"] { animation: none !important; transition: none !important; }
 }
 
+/* ---- Sticky action bar ----------------------------------------------- */
+html { scroll-padding-top: 160px; } /* 実高は popup.js が上書きする */
+
+.action-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* 「やめる」は下の行に置き、削除ボタンの幅と位置を変えない。 */
+.action-buttons,
+.notice-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.outcome-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+}
+
+.outcome-area:not(:has(> :not([hidden]))) { display: none; }
+
+.secondary-button {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-button:hover:not(:disabled) { border-color: var(--accent); }
+
+.secondary-button:disabled {
+  border-style: dashed;
+  background: var(--surface-inset);
+  color: var(--ink-muted);
+  cursor: default;
+}
+
+.bulk-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.bar-summary,
+.bar-note {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.bar-summary { font-weight: 600; color: var(--ink-body); }
+
+.bar-note-warn { color: var(--warn); }
+
+.result-note { font-weight: 600; color: var(--ink-body); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ---- Summary panel --------------------------------------------------- */
 .summary-panel {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--divider);
 }
 
-.summary-title {
-  font-size: 13px;
+.summary-title,
+.settings-title {
+  font-size: var(--text-md);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -337,7 +419,7 @@ h1, h2, h3, p { margin: 0; }
 }
 
 .summary-hint {
-  font-size: 12.5px;
+  font-size: var(--text-sm);
   color: var(--ink-muted);
   margin-top: -8px;
 }
@@ -352,10 +434,11 @@ h1, h2, h3, p { margin: 0; }
 .summary-key {
   flex-shrink: 0;
   min-width: 88px;
+  max-width: 110px;
   padding-top: 4px;
-  font-size: 11.5px;
+  font-size: var(--text-sm);
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-faint);
 }
@@ -371,21 +454,27 @@ h1, h2, h3, p { margin: 0; }
 .selection-chip {
   display: inline-flex;
   align-items: center;
-  height: 26px;
-  padding: 0 10px;
+  min-height: 26px;
+  padding: 2px 10px;
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
   color: var(--accent-strong-text);
-  font-size: 12.5px;
+  font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0.01em;
-  white-space: nowrap;
+}
+
+.selection-chip-caution {
+  background: var(--warn-bg);
+  color: var(--warn);
+  border-color: var(--warn-border);
 }
 
 .selection-chip-period {
   background: transparent;
   color: var(--ink);
-  border: 1px solid var(--border-strong);
+  border-color: var(--border-strong);
   font-weight: 700;
 }
 
@@ -407,14 +496,6 @@ h1, h2, h3, p { margin: 0; }
   gap: var(--space-3);
 }
 
-.settings-title {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
 /* =====================================================================
    Lists / checkbox rows
    ===================================================================== */
@@ -432,17 +513,27 @@ h1, h2, h3, p { margin: 0; }
   gap: 6px;
 }
 
+#remove-list { gap: var(--space-4); }
+
+.group-title {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
 /* ---- Checkbox row ---------------------------------------------------- */
 .checkbox-row {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   cursor: pointer;
-  font-size: 14.5px;
+  font-size: var(--text-md);
   font-weight: 500;
   line-height: 1.45;
   color: var(--ink-body);
   user-select: none;
+  border-radius: var(--radius-sm);
 }
 
 .checkbox-row input[type="checkbox"] {
@@ -452,7 +543,7 @@ h1, h2, h3, p { margin: 0; }
   width: 18px;
   height: 18px;
   margin: 1px 0 0;
-  border: 1.5px solid var(--border-strong);
+  border: 1.5px solid var(--control-border);
   border-radius: 5px;
   background: var(--surface);
   cursor: pointer;
@@ -481,23 +572,39 @@ h1, h2, h3, p { margin: 0; }
 
 .checkbox-row input[type="checkbox"]:checked::before { transform: scale(1); }
 
-.checkbox-row input[type="checkbox"]:hover:not(:checked) {
+.checkbox-row input[type="checkbox"]:hover:not(:checked):not(:disabled) {
   border-color: var(--accent);
+}
+
+.checkbox-row input[type="checkbox"]:disabled {
+  border-style: dashed;
+  background: var(--surface-inset);
+  cursor: default;
+}
+
+.checkbox-row input[type="checkbox"]:checked:disabled {
+  border-color: var(--ink-faint);
+  background: var(--ink-faint);
 }
 
 .checkbox-row:hover { color: var(--ink); }
 
+.checkbox-row:has(input:disabled) {
+  color: var(--ink-muted);
+  cursor: default;
+}
+
 /* ---- Option item card ----------------------------------------------- */
 .option-item {
-  padding: 10px 12px;
+  padding: 8px 12px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  background: transparent;
   transition: background-color var(--dur) var(--ease),
               border-color var(--dur) var(--ease);
 }
 
-.option-item:hover {
+/* 反応するのは切り替わる範囲（ラベル行）だけにする。 */
+.option-item .checkbox-row:hover:not(:has(input:disabled)) {
   background: var(--surface-inset);
 }
 
@@ -506,31 +613,54 @@ h1, h2, h3, p { margin: 0; }
   border-color: var(--border);
 }
 
-.more-info { display: block; }
+.option-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
 
-.more-info blockquote {
-  margin: 6px 0 0 28px;
-  padding: 0;
-  font-size: 12.5px;
+.option-impact {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.option-note,
+.more-info {
+  margin: var(--space-1) 0 0 28px;
+  font-size: var(--text-sm);
+}
+
+.more-info summary {
+  width: fit-content;
+  min-height: 24px;
+  padding: 2px 8px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-pill);
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.more-info p {
+  margin-top: var(--space-1);
   line-height: 1.5;
   color: var(--ink-muted);
-  border: 0;
-  font-weight: 400;
 }
 
 /* ---- Warning banner -------------------------------------------------- */
 .warning-banner {
-  margin-top: 10px;
   padding: 10px 12px;
   border: 1px solid var(--warn-border);
-  border-left-width: 3px;
   border-radius: var(--radius-sm);
   background: var(--warn-bg);
   color: var(--warn);
-  font-size: 12.5px;
+  font-size: var(--text-sm);
   font-weight: 500;
   line-height: 1.5;
 }
+
+.compact-list .warning-banner { margin-top: 10px; }
 
 /* =====================================================================
    Time period chips
@@ -564,12 +694,13 @@ h1, h2, h3, p { margin: 0; }
   align-items: center;
   justify-content: center;
   min-height: 36px;
+  height: 100%;
   padding: 6px 4px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink-body);
-  font-size: 12.5px;
+  font-size: var(--text-sm);
   font-weight: 500;
   letter-spacing: 0.01em;
   text-align: center;
@@ -581,9 +712,8 @@ h1, h2, h3, p { margin: 0; }
     color var(--dur) var(--ease);
 }
 
-.time-chip:hover {
+.time-chip-label input[type="radio"]:not(:disabled) + .time-chip:hover {
   border-color: var(--accent);
-  color: var(--ink);
 }
 
 .time-chip-label input[type="radio"]:checked + .time-chip {
@@ -593,16 +723,49 @@ h1, h2, h3, p { margin: 0; }
   font-weight: 700;
 }
 
-.time-chip-label input[type="radio"]:focus-visible + .time-chip {
-  box-shadow: var(--focus-ring);
+.time-chip-label input[type="radio"]:disabled + .time-chip {
+  border-style: dashed;
+  background: var(--surface-inset);
+  color: var(--ink-muted);
+  cursor: default;
 }
 
-@media (prefers-color-scheme: dark) {
-  .time-chip-label input[type="radio"]:checked + .time-chip {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: #0a0a0c;
+.time-chip-label input[type="radio"]:checked:disabled + .time-chip {
+  border-color: var(--ink-muted);
+  background: var(--ink-muted);
+  color: var(--surface);
+}
+
+.time-chip-label input[type="radio"]:focus-visible + .time-chip {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* 欧文向けの字間は、日本語・中国語・韓国語では間延びするため外す。 */
+:root:is(:lang(ja), :lang(zh), :lang(ko))
+  :is(h1, .summary-title, .settings-title, .summary-key, .clear-button, .selection-chip, .time-chip) {
+  letter-spacing: 0;
+}
+
+/* 強制カラーでは背景色が上書きされるため、選択状態を標準部品とシステム色で示す。 */
+@media (forced-colors: active) {
+  .checkbox-row input[type="checkbox"] {
+    -webkit-appearance: auto;
+    appearance: auto;
   }
+
+  .checkbox-row input[type="checkbox"]::before { display: none; }
+
+  .time-chip-label input[type="radio"]:checked + .time-chip {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .selection-chip { border-color: CanvasText; }
+
+  .clear-button { border: 1px solid ButtonText; }
 }
 
 /* =====================================================================
@@ -610,12 +773,9 @@ h1, h2, h3, p { margin: 0; }
    ===================================================================== */
 /* お問い合わせ / 評価ボタンは Kagayoi.Support の共通部品 <kagayoi-support-footer> が描画する。
    ここは置き場所の指定だけを持ち、ボタンの見た目は共通部品側に任せる（全拡張で同じ見た目にするため）。 */
-.support-footer {
-  display: block;
-}
-
 kagayoi-support-footer {
   --kgs-radius: var(--radius-lg);
-  --kgs-star: var(--star);
   --kgs-border: var(--border);
+  /* 問い合わせの送信ボタンは白文字固定。ダークの明るい --accent では読めないため背景を指定する。 */
+  --ks-submit-surface: #1d4ed8;
 }

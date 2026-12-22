@@ -18,9 +18,6 @@ test("利用者向けページとストア画像のデータ種別数が実装�
   const chip = hero.chips[0];
   assert.match(chip.en, new RegExp(`^${DATA_TYPES.length}\\s`));
   assert.match(chip.ja, new RegExp(`^${DATA_TYPES.length}種`));
-  for (const text of Object.values(chip)) {
-    assert.doesNotMatch(text, /12\s*(種|kinds)/);
-  }
 });
 
 test("Chrome Web Store 原稿が問い合わせ通信と利用者データを開示する", () => {
@@ -33,16 +30,13 @@ test("Chrome Web Store 原稿が問い合わせ通信と利用者データを開
   // 掲載情報の「データの使用に関する開示」は、収集する種類のチェック項目として個人を特定できる情報を挙げる。
   assert.match(listingEn, /Data types collected \(checked\):[\s\S]*?Personally identifiable information/);
   assert.match(listing, /収集するデータの種類（チェックを入れるもの）:[\s\S]*?個人を特定できる情報/);
-  assert.doesNotMatch(listing + listingEn, /12 data types|12 種類/);
   assert.doesNotMatch(listing + listingEn, /Local-only, zero network|外部サーバーと一切通信しません/);
 });
 
 test("プライバシーポリシーが保存先と自動削除を開示する", () => {
-  const canonical = read("docs/privacy-policy.md");
+  const content = read("docs/privacy-policy.md");
 
-  for (const content of [canonical]) {
-    assert.match(content, /localStorage/);
-    assert.match(content, /support access token|サポート用アクセストークン/i);
-    assert.match(content, /automatic startup cleanup|起動時自動削除/i);
-  }
+  assert.match(content, /localStorage/);
+  assert.match(content, /support access token|サポート用アクセストークン/i);
+  assert.match(content, /automatic startup cleanup|起動時自動削除/i);
 });

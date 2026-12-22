@@ -78,15 +78,15 @@
           "pt_BR": "5 períodos de tempo"
         },
         {
-          "en": "Tap twice to confirm",
-          "ja": "2回タップで確実に削除",
+          "en": "Click twice to confirm",
+          "ja": "2回押して削除",
           "zh_CN": "点击两次确认清除",
           "zh_TW": "點兩下確認清除",
           "ko": "두 번 눌러 확인",
           "es": "Pulse dos veces para confirmar",
-          "fr": "Deux appuis pour confirmer",
-          "de": "Zweimal tippen zum Bestätigen",
-          "pt_BR": "Toque duas vezes para confirmar"
+          "fr": "Deux clics pour confirmer",
+          "de": "Zweimal klicken zum Bestätigen",
+          "pt_BR": "Clique duas vezes para confirmar"
         }
       ]
     },
@@ -161,38 +161,38 @@
         "pt_BR": "Defina o período a limpar"
       },
       "body": {
-        "en": "Clear the last hour, day, week, 4 weeks, or everything.",
-        "ja": "直近1時間・1日・1週間・4週間、またはすべてから選べます。",
+        "en": "Clear the last hour, day, week, 4 weeks, or all time.",
+        "ja": "直近1時間・1日・1週間・4週間、または全期間から選べます。",
         "zh_CN": "可选择最近1小时、1天、1周、4周或全部时间。",
         "zh_TW": "可選擇最近1小時、1天、1週、4週或全部時間。",
         "ko": "최근 1시간, 1일, 1주, 4주 또는 전체 기간 중에서 선택합니다.",
-        "es": "Elija la última hora, el último día, la última semana, 4 semanas o todo.",
-        "fr": "Choisissez la dernière heure, le dernier jour, la dernière semaine, 4 semaines ou tout.",
-        "de": "Wählen Sie die letzte Stunde, den letzten Tag, die letzte Woche, 4 Wochen oder alles.",
-        "pt_BR": "Escolha a última hora, o último dia, a última semana, 4 semanas ou tudo."
+        "es": "Elija la última hora, el último día, la última semana, 4 semanas o todo el período.",
+        "fr": "Choisissez la dernière heure, le dernier jour, la dernière semaine, 4 semaines ou toute la période.",
+        "de": "Wählen Sie die letzte Stunde, den letzten Tag, die letzte Woche, 4 Wochen oder den gesamten Zeitraum.",
+        "pt_BR": "Escolha a última hora, o último dia, a última semana, 4 semanas ou todo o período."
       },
       "bullets": [
         {
-          "en": "Reloads open tabs after clearing, if you wish",
-          "ja": "削除後に開いているタブを自動で再読み込み（任意）",
-          "zh_CN": "可选在清除后自动刷新已打开的标签页",
-          "zh_TW": "可選擇在清除後自動重新整理已開啟的分頁",
-          "ko": "삭제 후 열린 탭을 자동으로 새로고침(선택)",
-          "es": "Recarga las pestañas abiertas tras borrar (opcional)",
-          "fr": "Recharge les onglets ouverts après l’effacement (facultatif)",
-          "de": "Lädt offene Tabs nach dem Löschen neu (optional)",
-          "pt_BR": "Recarrega as abas abertas após limpar (opcional)"
+          "en": "Check the current settings at the top",
+          "ja": "現在の設定は上部の要約で確認できます",
+          "zh_CN": "可在顶部摘要中确认当前设置",
+          "zh_TW": "可在頂部摘要確認目前設定",
+          "ko": "상단 요약에서 현재 설정을 확인",
+          "es": "Revise los ajustes actuales en la parte superior",
+          "fr": "Vérifiez les réglages actuels en haut",
+          "de": "Aktuelle Einstellungen oben prüfen",
+          "pt_BR": "Confira as configurações atuais no topo"
         },
         {
-          "en": "Can also clear automatically when Chrome starts",
-          "ja": "Chrome起動時の自動削除も設定できます",
-          "zh_CN": "还可设置在 Chrome 启动时自动清除",
-          "zh_TW": "也可設定在 Chrome 啟動時自動清除",
-          "ko": "Chrome 시작 시 자동 삭제도 설정할 수 있습니다",
-          "es": "También puede borrar automáticamente al iniciar Chrome",
-          "fr": "Peut aussi effacer automatiquement au démarrage de Chrome",
-          "de": "Auf Wunsch auch automatisch beim Start von Chrome",
-          "pt_BR": "Também pode limpar automaticamente ao iniciar o Chrome"
+          "en": "Your choice is saved for next time",
+          "ja": "選んだ期間は次回も保存されます",
+          "zh_CN": "所选时间范围会保留到下次",
+          "zh_TW": "所選時間範圍會保留到下次",
+          "ko": "선택한 기간은 다음에도 저장됩니다",
+          "es": "El período elegido se guarda para la próxima vez",
+          "fr": "La période choisie est conservée",
+          "de": "Der gewählte Zeitraum bleibt gespeichert",
+          "pt_BR": "O período escolhido fica salvo"
         }
       ]
     },
@@ -260,26 +260,26 @@
         },
         {
           "title": {
-            "en": "Tap Clear twice",
-            "ja": "削除を2回タップ",
+            "en": "Click Clear twice",
+            "ja": "削除を2回押す",
             "zh_CN": "点击清除两次",
             "zh_TW": "按兩下清除",
             "ko": "삭제를 두 번 누르기",
             "es": "Pulse Borrar dos veces",
-            "fr": "Appuyez deux fois sur Effacer",
-            "de": "Zweimal auf Löschen tippen",
-            "pt_BR": "Toque em Limpar duas vezes"
+            "fr": "Cliquez deux fois sur Effacer",
+            "de": "Zweimal auf Löschen klicken",
+            "pt_BR": "Clique em Limpar duas vezes"
           },
           "body": {
-            "en": "Tap once, then tap again to confirm.",
-            "ja": "1回目で確認表示、もう一度タップで実行します。",
+            "en": "Click once, then click again to confirm.",
+            "ja": "1回目で確認表示、もう一度押すと実行します。",
             "zh_CN": "点击一次后，再次点击以确认。",
             "zh_TW": "按一次後，再按一次以確認。",
             "ko": "한 번 누른 뒤 한 번 더 눌러 확인합니다.",
             "es": "Pulse una vez y de nuevo para confirmar.",
-            "fr": "Appuyez une fois, puis une seconde fois pour confirmer.",
-            "de": "Einmal tippen, dann zur Bestätigung erneut.",
-            "pt_BR": "Toque uma vez e de novo para confirmar."
+            "fr": "Cliquez une fois, puis une seconde fois pour confirmer.",
+            "de": "Einmal klicken, dann zur Bestätigung erneut.",
+            "pt_BR": "Clique uma vez e de novo para confirmar."
           }
         }
       ]

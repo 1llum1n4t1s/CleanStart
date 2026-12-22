@@ -44,6 +44,15 @@
   // 未知のキーを渡すと呼び出し全体が失敗するため、Firefox では送らず UI でも隠す。
   const FIREFOX_UNSUPPORTED_DATA_TYPES = Object.freeze(["cacheStorage", "fileSystems"]);
 
+  // Firefox が期間（since）を無視して全期間を削除するデータ型。
+  // toolkit の ext-browsingData.js（Firefox 142）で、cache は期間指定の削除に対応せず、
+  // indexedDB と serviceWorkers は since を参照しない。
+  const FIREFOX_PERIOD_IGNORED_DATA_TYPES = Object.freeze(["cache", "indexedDB", "serviceWorkers"]);
+
+  // Firefox で期間が「全期間」のときだけ削除できるデータ型。
+  // since 付きで渡すと remove 全体が失敗し、since を外すと指定より古いデータまで消える。
+  const FIREFOX_ALL_TIME_ONLY_DATA_TYPES = Object.freeze(["localStorage"]);
+
   function isFirefox() {
     try {
       const api = typeof browser !== "undefined" ? browser : chrome;
@@ -124,9 +133,13 @@
   function normalizeDataToRemove(rawValue) {
     const parsedValue = Array.isArray(rawValue)
       ? rawValue
-      : safeParseJSON(rawValue, safeParseJSON(DEFAULT_RAW_SETTINGS.dataToRemove, []));
+      : safeParseJSON(rawValue, null);
+    // 配列でない保存値（壊れた JSON、"{}" や "null" など）は既定の選択に戻す。
+    const selected = Array.isArray(parsedValue)
+      ? parsedValue
+      : JSON.parse(DEFAULT_RAW_SETTINGS.dataToRemove);
 
-    return DATA_TYPES.filter((dataType) => parsedValue.includes(dataType));
+    return DATA_TYPES.filter((dataType) => selected.includes(dataType));
   }
 
   function normalizeTimePeriod(rawValue) {
@@ -214,6 +227,18 @@
     }
   }
 
+  // 実際に削除へ送るデータ型。ブラウザーが扱えないものと、この期間では削除しないものを除く。
+  function getRemovableDataTypes(dataToRemove, timePeriod, firefox) {
+    const types = normalizeDataToRemove(dataToRemove);
+    if (!firefox) {
+      return types;
+    }
+    return types.filter((dataType) =>
+      !FIREFOX_UNSUPPORTED_DATA_TYPES.includes(dataType)
+      && (timePeriod === "everything" || !FIREFOX_ALL_TIME_ONLY_DATA_TYPES.includes(dataType))
+    );
+  }
+
   function toRemoveObject(dataToRemove) {
     const result = {};
 
@@ -231,13 +256,13 @@
     TIME_PERIODS,
     TIME_PERIOD_MESSAGE_KEYS,
     FIREFOX_UNSUPPORTED_DATA_TYPES,
+    FIREFOX_PERIOD_IGNORED_DATA_TYPES,
+    FIREFOX_ALL_TIME_ONLY_DATA_TYPES,
     ensureDefaults,
+    getRemovableDataTypes,
     getSince,
     isFirefox,
     load,
-    normalizeDataToRemove,
-    normalizeSettings,
-    normalizeTimePeriod,
     setDataToRemove,
     setFlag,
     setTimePeriod,

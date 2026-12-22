@@ -3,13 +3,7 @@
     "message": "Clean Start"
   },
   "app_description": {
-    "message": "Borre el historial, la caché, las cookies y los datos de sitios de Chrome con opciones configurables."
-  },
-  "popup_brand_subtitle": {
-    "message": "Limpiador de historial y caché"
-  },
-  "popup_hint": {
-    "message": "Borre los datos de navegación del perfil actual con un solo clic."
+    "message": "Borre el historial, la caché, las cookies y los datos de sitios del navegador con opciones configurables."
   },
   "popup_clear": {
     "message": "Borrar"
@@ -24,34 +18,168 @@
     "message": "Listo"
   },
   "popup_clear_failed": {
-    "message": "Error - pulse para reintentar"
+    "message": "Error - confirme de nuevo"
+  },
+  "popup_timeout": {
+    "message": "Está tardando más de lo previsto"
+  },
+  "popup_failed_detail": {
+    "message": "El borrado no se completó. Es posible que parte de los datos ya se haya eliminado. Confirme de nuevo para reintentar y, si sigue fallando, contacte con soporte."
+  },
+  "popup_timeout_detail": {
+    "message": "Puede que el borrado siga en curso. No lo reintente enseguida; espere un poco y vuelva a abrir esta ventana."
+  },
+  "popup_done_result": {
+    "message": "Eliminado ($PERIOD$): $ITEMS$.",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      },
+      "period": {
+        "content": "$2"
+      }
+    }
+  },
+  "popup_done_period_ignored": {
+    "message": "Se eliminó por completo, sea cual sea el período: $ITEMS$.",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_done_unknown": {
+    "message": "El borrado ha terminado."
+  },
+  "popup_done_nothing": {
+    "message": "No se eliminó ningún dato."
+  },
+  "popup_list_locale": {
+    "message": "es"
   },
   "popup_settings_failed": {
     "message": "No se pudieron guardar o cargar los ajustes. Vuelva a abrir esta ventana emergente para comprobar los ajustes guardados."
   },
+  "popup_load_failed": {
+    "message": "No se pudieron cargar los ajustes. Vuelva a cargar."
+  },
+  "popup_reload": {
+    "message": "Volver a cargar"
+  },
   "popup_current_settings": {
-    "message": "Objetivo de borrado actual"
+    "message": "Ajustes actuales"
   },
   "popup_current_hint": {
     "message": "Estos ajustes se usarán al pulsar Borrar."
   },
   "popup_selected_data": {
-    "message": "Se borrará"
+    "message": "Datos que borrar"
   },
   "popup_nothing_selected": {
     "message": "Nada seleccionado"
+  },
+  "popup_cancel": {
+    "message": "Cancelar"
+  },
+  "popup_choose_data": {
+    "message": "Elegir datos a eliminar"
+  },
+  "popup_select_all": {
+    "message": "Seleccionar todo"
+  },
+  "popup_select_none": {
+    "message": "Quitar selección"
+  },
+  "popup_history_kept": {
+    "message": "El historial de navegación se conservará."
+  },
+  "popup_caution_db": {
+    "message": "Los elementos con ⚠ pueden borrar trabajo sin terminar guardado por los sitios."
+  },
+  "popup_firefox_period_ignored_item": {
+    "message": "En Firefox se elimina todo, sea cual sea el período."
+  },
+  "popup_firefox_period_ignored": {
+    "message": "Se elimina por completo, sea cual sea el período: $ITEMS$.",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_firefox_all_time_only": {
+    "message": "En Firefox solo se puede eliminar con el período «Todo el período»."
+  },
+  "popup_firefox_all_time_only_skipped": {
+    "message": "Solo se puede eliminar con «Todo el período», así que no se eliminará: $ITEMS$.",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_startup_range": {
+    "message": "Al iniciar, solo se eliminan los datos del período elegido ($PERIOD$). Los anteriores se conservan.",
+    "placeholders": {
+      "period": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_startup_range_except": {
+    "message": "Al iniciar solo se eliminan los datos del período elegido ($PERIOD$), salvo estos, que se eliminan por completo: $ITEMS$.",
+    "placeholders": {
+      "period": {
+        "content": "$1"
+      },
+      "items": {
+        "content": "$2"
+      }
+    }
+  },
+  "popup_startup_logout": {
+    "message": "Es posible que se cierre su sesión en los sitios web."
+  },
+  "popup_autorefresh_note": {
+    "message": "Puede perderse lo que esté escribiendo en esas páginas."
+  },
+  "popup_details": {
+    "message": "Detalles"
+  },
+  "popup_group_history": {
+    "message": "Historial"
+  },
+  "popup_group_sites": {
+    "message": "Sesiones y ajustes de sitios"
+  },
+  "popup_group_temp": {
+    "message": "Archivos temporales"
+  },
+  "popup_group_apps": {
+    "message": "Datos guardados por aplicaciones web"
+  },
+  "popup_period_warning": {
+    "message": "Algunos datos no respetan el período"
   },
   "options_common": {
     "message": "Ajustes comunes"
   },
   "options_common_1": {
-    "message": "Recargar automáticamente todas las pestañas HTTP tras borrar"
+    "message": "Recargar automáticamente todas las páginas web abiertas tras borrar"
   },
   "options_common_2": {
-    "message": "Borrar automáticamente al iniciar Chrome"
+    "message": "Borrar automáticamente al iniciar el navegador"
   },
   "options_clearonstartup_warning": {
-    "message": "Advertencia: al activar esta opción, se borrarán automáticamente todos los tipos de datos seleccionados cada vez que se inicie Chrome. Es posible que se cierre su sesión en los sitios web y que se pierdan datos de sesión."
+    "message": "Advertencia: cada vez que se inicie el navegador, se borrará sin pedir confirmación: $ITEMS$ ($PERIOD$)",
+    "placeholders": {
+      "items": {
+        "content": "$1"
+      },
+      "period": {
+        "content": "$2"
+      }
+    }
   },
   "options_remove": {
     "message": "Datos que borrar"
@@ -72,19 +200,25 @@
     "message": "Últimas 4 semanas"
   },
   "options_everything": {
-    "message": "Todo"
+    "message": "Todo el período"
   },
   "options_remove_cache": {
     "message": "Caché"
   },
   "options_remove_cache_desc": {
-    "message": "Elimina archivos temporales, como imágenes, CSS y JavaScript, que Chrome guardó para cargar los sitios más rápido. Es posible que la próxima vez las páginas tarden un poco más en cargarse, pero los inicios de sesión y los datos de formularios guardados normalmente se conservan."
+    "message": "Elimina archivos temporales, como imágenes, CSS y JavaScript, que el navegador guardó para cargar los sitios más rápido. Es posible que la próxima vez las páginas tarden un poco más en cargarse, pero los inicios de sesión y los datos de formularios guardados normalmente se conservan."
+  },
+  "options_remove_cache_impact": {
+    "message": "Se vuelve a descargar; la próxima carga es algo más lenta"
   },
   "options_remove_cache_storage": {
-    "message": "Cache Storage"
+    "message": "Datos sin conexión (Cache Storage)"
   },
   "options_remove_cache_storage_desc": {
     "message": "Elimina los datos de Cache Storage que usan las aplicaciones web modernas y las PWA para funcionar sin conexión y cargar más rápido. No elimina los marcadores ni las contraseñas guardadas, pero algunos sitios pueden tener que volver a descargar recursos de la aplicación o reconstruir los datos sin conexión."
+  },
+  "options_remove_cache_storage_impact": {
+    "message": "Las copias sin conexión se descargan de nuevo"
   },
   "options_remove_cookies": {
     "message": "Cookies"
@@ -92,17 +226,26 @@
   "options_remove_cookies_desc": {
     "message": "Elimina las cookies que almacenan sesiones iniciadas, preferencias del sitio, el estado del carrito de la compra y datos similares. Esto puede cerrar su sesión en sitios web o restablecer sus ajustes. No elimina las contraseñas guardadas en sí."
   },
+  "options_remove_cookies_impact": {
+    "message": "Cierra su sesión en muchos sitios"
+  },
   "options_remove_downloads": {
     "message": "Descargas"
   },
   "options_remove_downloads_desc": {
-    "message": "Borra solo la lista del historial de descargas de Chrome. No elimina los archivos guardados en su equipo."
+    "message": "Borra solo la lista del historial de descargas del navegador. No elimina los archivos guardados en su equipo."
+  },
+  "options_remove_downloads_impact": {
+    "message": "Borra la lista; los archivos se quedan"
   },
   "options_remove_fsys": {
     "message": "Sistemas de archivos"
   },
   "options_remove_fsys_desc": {
-    "message": "Elimina los datos de sitios creados por las API antiguas de sistema de archivos del navegador. No elimina sus archivos locales normales ni sus documentos. En las versiones actuales de Chrome, solo afecta a un pequeño número de aplicaciones web antiguas."
+    "message": "Elimina los datos de sitios creados por las API antiguas de sistema de archivos del navegador. No elimina sus archivos locales normales ni sus documentos. En los navegadores actuales, solo afecta a un pequeño número de aplicaciones web antiguas."
+  },
+  "options_remove_fsys_impact": {
+    "message": "Borra datos de algunas aplicaciones web antiguas"
   },
   "options_remove_forms": {
     "message": "Datos de formularios"
@@ -110,29 +253,44 @@
   "options_remove_forms_desc": {
     "message": "Elimina las sugerencias de formularios guardadas, como nombres, direcciones y valores introducidos anteriormente. Esto puede reducir las sugerencias de autocompletado, pero no elimina directamente sus contraseñas guardadas ni sus sesiones iniciadas."
   },
+  "options_remove_forms_impact": {
+    "message": "Desaparecen las sugerencias al escribir"
+  },
   "options_remove_history": {
     "message": "Historial"
   },
   "options_remove_history_desc": {
     "message": "Elimina los registros de las páginas que visitó en el intervalo de tiempo seleccionado. Las sugerencias de la barra de direcciones y la página Historial perderán esas entradas. No cierra sus pestañas actuales."
   },
+  "options_remove_history_impact": {
+    "message": "Desaparecen las visitas y las sugerencias de la barra"
+  },
   "options_remove_db": {
-    "message": "Indexed DB"
+    "message": "Bases de datos de apps (IndexedDB)"
   },
   "options_remove_db_desc": {
     "message": "Elimina las bases de datos IndexedDB creadas por sitios web y aplicaciones web. Esto puede borrar datos sin conexión, el estado almacenado de aplicaciones o trabajos en curso que algunos sitios guardan localmente. Puede que deba iniciar sesión de nuevo o dejar que el sitio se vuelva a sincronizar."
   },
+  "options_remove_db_impact": {
+    "message": "Puede perderse trabajo sin terminar"
+  },
   "options_remove_storage": {
-    "message": "Local Storage"
+    "message": "Ajustes de sitios (Local Storage)"
   },
   "options_remove_storage_desc": {
     "message": "Borra los datos de Local Storage guardados por los sitios web, como pequeños ajustes, preferencias de la interfaz y estados de sesión ligeros. Algunos sitios pueden restablecer las opciones de visualización o perder el estado almacenado localmente."
   },
+  "options_remove_storage_impact": {
+    "message": "Pueden restablecerse los ajustes de sitios"
+  },
   "options_remove_service_workers": {
-    "message": "Service Workers"
+    "message": "Tareas en segundo plano (Service Workers)"
   },
   "options_remove_service_workers_desc": {
     "message": "Elimina los registros de Service Worker que los sitios usan para actualizaciones en segundo plano, notificaciones y funcionamiento sin conexión. Muchos sitios los volverán a crear en la siguiente visita, pero es posible que las funciones sin conexión, las notificaciones push o el estado de la aplicación deban inicializarse de nuevo."
+  },
+  "options_remove_service_workers_impact": {
+    "message": "Se pausan las notificaciones y el uso sin conexión"
   },
   "languageAuto": {
     "message": "Automático (navegador)"

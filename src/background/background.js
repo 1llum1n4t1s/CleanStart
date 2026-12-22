@@ -189,35 +189,33 @@ function runClear(loadSettings, intent) {
 }
 
 async function clearDataWithSettings(settings) {
-  const removeObject = CleanStartSettings.toRemoveObject(settings.dataToRemove);
-  if (CleanStartSettings.isFirefox()) {
-    for (const unsupported of CleanStartSettings.FIREFOX_UNSUPPORTED_DATA_TYPES) {
-      delete removeObject[unsupported];
-    }
-  }
-  const shouldReloadStartupTabs = settings.dataToRemove.some((dataType) =>
+  const dataToRemove = CleanStartSettings.getRemovableDataTypes(
+    settings.dataToRemove,
+    settings.timePeriod,
+    CleanStartSettings.isFirefox()
+  );
+  const shouldReloadStartupTabs = dataToRemove.some((dataType) =>
     CleanStartSettings.STARTUP_RELOAD_DATA_TYPES.has(dataType)
   );
 
-  if (Object.keys(removeObject).length > 0) {
+  if (dataToRemove.length > 0) {
     await browsingDataRemove(
       { since: CleanStartSettings.getSince(settings.timePeriod) },
-      removeObject
+      CleanStartSettings.toRemoveObject(dataToRemove)
     );
   }
 
+  // ポップアップの完了文は、合流した先の削除を含め、実際に使ったこの内容だけから作る。
   return {
     ok: true,
-    shouldReloadStartupTabs
+    shouldReloadStartupTabs,
+    dataToRemove,
+    timePeriod: settings.timePeriod
   };
 }
 
-async function initialize(_details) {
-  await CleanStartSettings.ensureDefaults();
-}
-
-chrome.runtime.onInstalled.addListener((details) => {
-  initialize(details).catch((error) => {
+chrome.runtime.onInstalled.addListener(() => {
+  CleanStartSettings.ensureDefaults().catch((error) => {
     console.warn("Clean Start install initialization failed:", error.message);
   });
 });

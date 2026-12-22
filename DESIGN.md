@@ -37,5 +37,5 @@ Clean Start は Manifest V3 の Chrome / Firefox 拡張機能で、現在のブ�
 - 起動時はセッション復元が遅れるため、時間を空けた2回の discovery を行います。代わりに起動時処理が数秒長くなります。
 - 設定・セキュリティを純関数中心の共有モジュールへ分離し、Chrome API の薄い mock で直接テストします。
 - Kagayoi Support 部品は拡張ごとに分岐させず配布資産を同梱し、実行時の外部資産取得を避けます。
-- Firefox 対応は別ソースツリーを持たず、未対応データ型の除外と送信元 origin の許可だけで両対応します。Firefox の HTTP キャッシュ削除は期間を絞れない点を利用者向けに明示します。
+- Firefox 対応は別ソースツリーを持たず、未対応データ型の除外と送信元 origin の許可だけで両対応します。Firefox はキャッシュ・IndexedDB・Service Worker の削除で期間を無視して全期間を消し、Local Storage は期間指定付きでは削除できないため全期間のときだけ削除します。どちらも利用者向けに項目名で明示します（定義は `settings.js`）。
 - `manifest.json` の version を正本とし、`manifest.firefox.json`・`package.json` と同期します。公開 workflow は版タグとの一致を検証します。

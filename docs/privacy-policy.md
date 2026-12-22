@@ -1,6 +1,6 @@
 # Privacy Policy / プライバシーポリシー — Clean Start
 
-**Last updated / 最終更新日:** 2026-08-29
+**Last updated / 最終更新日:** 2026-12-23
 
 ---
 
@@ -31,6 +31,30 @@ only (`chrome.storage.local`):
 
 These values stay on your device and are **never** transmitted to any
 external server.
+
+If you choose a display language in the popup, the Extension also stores
+the following in `chrome.storage.local`: the selected language code
+(`uiLanguage`), that language's message texts copied from the Extension's
+own files (`uiMessages`), and the Extension version they were copied from
+(`uiMessagesVersion`). A copy of the language code is kept in the
+extension origin's `localStorage` (`cpaUiLanguage`). These stay on your
+device, and switching back to the automatic language option removes them.
+
+While you fill in the contact form, a draft is kept in the Extension's
+`storage.session` so that it survives the popup closing (for example,
+while you check your email for the verification code). The draft holds the
+name, email address, inquiry category, subject, and message you entered;
+the email address a verification code was requested for and the time of
+that request; the verified email address of the current support session,
+if any; and, after a submission attempt, an identifier that prevents the
+same inquiry from being registered twice. The verification code and the
+access token are not part of the draft. `storage.session` is held in
+memory and is not written to disk. The draft is deleted when the inquiry
+is sent successfully, when the name, email address, subject, and message
+are all emptied, or when the form finds that a different email address
+has been verified since the draft was saved. It is also discarded when
+the browser is closed or the Extension is reloaded, updated, disabled, or
+removed.
 
 After you successfully verify your email address in the optional contact
 form, the Extension also stores these support-session values in the
@@ -75,7 +99,8 @@ with any external server.
 All cleanup operations are performed locally through the following
 Chrome standard APIs:
 
-- `chrome.storage.local` — storing settings locally
+- `chrome.storage.local` — storing settings and the language choice locally
+- `chrome.storage.session` — holding the contact-form draft in memory
 - `chrome.browsingData.remove` — deleting history, cache, cookies, and
   site data
 - `chrome.tabs.query` / `chrome.tabs.reload` — reloading HTTP/HTTPS tabs
@@ -86,13 +111,14 @@ Chrome standard APIs:
 
 ### Permission justifications
 
-- **storage**: Used to read and write the local settings listed above.
+- **storage**: Used to read and write the local settings and language
+  choice listed above, and to hold the contact-form draft.
 - **browsingData**: Used to delete Chrome data based on the user's
   selected data types and time range. This is the core function of the
   Extension.
 - **tabs**: Used to enumerate open HTTP/HTTPS tabs and reload them (1)
-  after a manual Clear operation when the user has enabled "Reload all
-  HTTP tabs after clearing", and (2) after an automatic startup cleanup
+  after a manual Clear operation when the user has enabled "Automatically
+  reload all open web pages after clearing", and (2) after an automatic startup cleanup
   when the selected data types require a fresh tab state. Tab URLs and
   titles are read only to filter HTTP/HTTPS targets; they are never
   logged, stored, or transmitted anywhere.
@@ -143,6 +169,10 @@ reflected on this page.
 
 これらのデータは端末内にのみ保存され、外部サーバーへの送信は一切行いません。
 
+ポップアップで表示言語を選んだ場合は、選んだ言語コード（`uiLanguage`）、拡張機能に同梱されたファイルから写したその言語の文言（`uiMessages`）、写した時点の拡張機能のバージョン（`uiMessagesVersion`）も `chrome.storage.local` に保存し、言語コードの控えを拡張機能オリジンの `localStorage`（`cpaUiLanguage`）に保存します。いずれも端末内にのみ保存し、言語を自動に戻すと削除します。
+
+お問い合わせフォームの入力中は、メールの確認コードを見るためにポップアップを閉じても続きから入力できるよう、下書きを拡張機能の `storage.session` に一時保存します。下書きに含むのは、入力されたお名前・メールアドレス・問い合わせ種別・件名・本文、確認コードを要求した宛先と日時、認証済みのサポートセッションがある場合はそのメールアドレス、送信を試みた後は同じ問い合わせの二重受付を防ぐ識別子です。確認コードとアクセストークンは含みません。`storage.session` はメモリ上に保持され、ディスクへは書き込まれません。下書きは、問い合わせの送信に成功したとき、お名前・メールアドレス・件名・本文をすべて空にしたとき、下書きの保存後に別のメールアドレスで認証されていたことをフォームが検出したときに削除します。ブラウザを終了したときや、拡張機能を再読み込み・更新・無効化・削除したときにも破棄されます。
+
 任意のお問い合わせフォームでメール確認に成功すると、次のサポートセッション情報も拡張機能オリジンの `localStorage` に保存します。
 
 - 確認済みのメールアドレス
@@ -170,16 +200,17 @@ reflected on this page.
 
 削除の処理は、以下の Chrome 標準 API を介してブラウザ内のみで完結します。
 
-- `chrome.storage.local` — 設定値のローカル保存
+- `chrome.storage.local` — 設定値と言語の選択のローカル保存
+- `chrome.storage.session` — 問い合わせ下書きのメモリ上の一時保存
 - `chrome.browsingData.remove` — 履歴、キャッシュ、Cookie、サイト保存データの削除
 - `chrome.tabs.query` / `chrome.tabs.reload` — 手動削除で自動再読み込みが有効な場合、および起動時自動削除で再読み込み対象データを削除した場合の HTTP/HTTPS タブ再読み込み
 - `chrome.runtime` — 拡張機能内部のメッセージング（popup ↔ background）
 
 ### 権限の使用目的
 
-- **storage**: 上記のローカル設定値を保存・読み出すために使用します。
+- **storage**: 上記のローカル設定値と言語の選択を保存・読み出すためと、問い合わせの下書きを一時保存するために使用します。
 - **browsingData**: ユーザーが選択した期間・データ型に基づいて Chrome のデータを削除するために使用します。本拡張機能の中核機能です。
-- **tabs**: ユーザーが「削除後に全 HTTP タブを再読み込み」を有効にして手動削除した場合と、起動時自動削除でキャッシュ・Cookie・サイト保存データなど再読み込み対象のデータを削除した場合に、開いている HTTP/HTTPS タブを列挙して再読み込みするために使用します。タブの URL やタイトルは HTTP/HTTPS フィルタのために参照するのみで、ログ出力・保存・外部送信は一切行いません。
+- **tabs**: ユーザーが「削除後に、開いているWebページをすべて自動で再読み込みする」を有効にして手動削除した場合と、起動時自動削除でキャッシュ・Cookie・サイト保存データなど再読み込み対象のデータを削除した場合に、開いている HTTP/HTTPS タブを列挙して再読み込みするために使用します。タブの URL やタイトルは HTTP/HTTPS フィルタのために参照するのみで、ログ出力・保存・外部送信は一切行いません。
 
 ### ホスト権限について
 

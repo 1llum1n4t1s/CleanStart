@@ -9,16 +9,16 @@ Chrome Web Store listing copy (English)
 Clean Start
 
 ■ Summary (max 132 chars)
-One-click cleanup for history, cache, cookies, and site data. 10 data types, 5 time ranges, two-tap confirm to prevent accidents.
+Bulk cleanup for history, cache, cookies, and site data. 10 data types, 5 time ranges, two-click confirm to prevent accidents.
 
 ■ Description (max 16,000 chars)
 A simple, safe cleanup extension for tidying up Chrome's browsing data.
 Click the toolbar icon, choose what to delete and over which time range,
-then tap the button twice — that's it.
+then click the button twice — that's it.
 
 ■ Key features
 
-- One-click bulk cleanup
+- Bulk cleanup
   Run a full cleanup with the current settings directly from the popup.
   No need to navigate through nested settings screens.
 
@@ -28,17 +28,17 @@ then tap the button twice — that's it.
 
 - Time-range selection
   Choose from "Last Hour", "Last Day", "Last Week", "Last 4 weeks",
-  or "Everything" for the deletion window.
+  or "All time" for the deletion window.
 
-- Two-tap confirm to prevent accidents
-  The Clear button switches to a "Tap again to confirm" state on the
-  first tap. The second tap within 5 seconds runs the actual cleanup.
+- Two-click confirm to prevent accidents
+  The Clear button switches to a "Click again to confirm" state on the
+  first click. The second click runs the actual cleanup; Cancel or Esc backs out.
   Greatly reduces the risk of accidentally wiping sessions.
 
 - Optional auto-clear on Chrome startup
-  Enable "Clear automatically when Chrome starts" to wipe data on every
-  launch. A warning banner appears in the popup so you don't enable it
-  accidentally.
+  Enable "Clear automatically when the browser starts" to wipe data on every
+  launch. While it is enabled, the popup shows a notice about the effects,
+  such as being signed out.
 
 - Auto-reload startup tabs
   When auto-clear on startup removes cache, cookies, or other data that
@@ -46,7 +46,7 @@ then tap the button twice — that's it.
   you immediately see fresh pages.
 
 - Optional tab reload after Clear
-  Enable "Automatically reload all HTTP tabs after clearing" and every
+  Enable "Automatically reload all open web pages after clearing" and every
   open HTTP/HTTPS tab refreshes automatically once cleanup completes,
   so no tab is left showing data that was just deleted.
 
@@ -59,10 +59,10 @@ then tap the button twice — that's it.
 
 1. Install from the Chrome Web Store.
 2. Click the Clean Start icon in the toolbar.
-3. Tick the data types you want to delete under "Data to Remove".
+3. Tick the data types you want to delete under "Data to remove".
 4. Pick a time range under "Time Period".
-5. Tap the Clear button. When it changes to "Tap again to confirm",
-   tap it again within 5 seconds.
+5. Click the Clear button. When it changes to "Click again to confirm",
+   click it again.
 6. Done!
 
 All settings live inside the popup. Your selections are stored locally
@@ -72,7 +72,9 @@ and remain in place the next time you open the popup.
 Productivity
 
 ■ Languages
-English, 日本語 (Japanese)
+English, 日本語 (Japanese), 简体中文 (Simplified Chinese), 繁體中文 (Traditional
+Chinese), 한국어 (Korean), Español (Spanish), Français (French), Deutsch
+(German), Português (Brasil) (Brazilian Portuguese)
 
 
 [Privacy Practices]
@@ -114,8 +116,13 @@ Chrome startup.
   storage:
   Used to persist the user-selected items to delete (dataToRemove), time
   range (timePeriod), auto-reload flag (autorefresh), and clear-on-Chrome-
-  startup flag (clearonstartup) locally in chrome.storage.local. The data
-  is not sent externally.
+  startup flag (clearonstartup) locally in chrome.storage.local, and to keep
+  the display language chosen in the popup (uiLanguage, uiMessages,
+  uiMessagesVersion). These settings and the display language are not sent
+  externally. While the user fills in the contact form, a draft (name, email
+  address, subject, message, and so on) is also held temporarily in
+  chrome.storage.session (in memory). The draft's content is sent only when
+  the user submits the form.
 
   browsingData:
   Core feature of this extension. Used to call chrome.browsingData.remove()

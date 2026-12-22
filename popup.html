@@ -17,21 +17,44 @@
 <body>
   <main class="popup-shell">
     <header class="popup-header">
-      <div class="brand-copy">
-        <p class="eyebrow" data-i18n="popup_brand_subtitle">History &amp; Cache Cleaner</p>
-        <h1 data-i18n="app_name">Clean Start</h1>
-        <p class="header-hint" data-i18n="popup_hint">Clear browser data from the current profile with one click.</p>
-      </div>
-      <select id="uiLanguage" class="language-select" data-i18n-attr="aria-label:languageSelectLabel;title:languageSelectTitle"></select>
+      <img class="brand-icon" src="icons/icon-48.png" alt="" width="24" height="24">
+      <h1 data-i18n="app_name">Clean Start</h1>
     </header>
 
-    <section class="action-panel surface-card">
-      <button id="clear-btn" class="clear-button" type="button" data-state="idle">
-        <span class="clear-label" data-role="label" data-i18n="popup_clear">Clear</span>
-      </button>
+    <div class="action-bar surface-card">
+      <div class="action-buttons needs-settings">
+        <button id="clear-btn" class="clear-button" type="button" data-state="idle">
+          <span class="clear-label" data-role="label" data-i18n="popup_clear">Clear</span>
+        </button>
+        <button id="cancel-btn" class="secondary-button" type="button" data-i18n="popup_cancel" hidden>Cancel</button>
+      </div>
+      <p id="bar-summary" class="bar-summary needs-settings"></p>
+      <p id="history-kept" class="bar-note needs-settings" data-i18n="popup_history_kept" hidden></p>
+      <p id="caution-note" class="bar-note bar-note-warn needs-settings" data-i18n="popup_caution_db" hidden></p>
+      <button id="period-warning-btn" class="secondary-button bar-note-warn needs-settings" type="button" data-i18n="popup_period_warning" hidden>Some items won't follow the time period</button>
+      <button id="choose-data-btn" class="secondary-button needs-settings" type="button" data-i18n="popup_choose_data" hidden>Choose data to remove</button>
       <p id="settings-error" class="warning-banner" role="alert" data-i18n="popup_settings_failed" hidden></p>
+      <div id="load-error" class="notice-panel" hidden>
+        <p class="warning-banner" role="alert" data-i18n="popup_load_failed">Settings could not be loaded.</p>
+        <button id="reload-btn" class="secondary-button" type="button" data-i18n="popup_reload">Reload</button>
+      </div>
+      <p id="clear-status" class="visually-hidden" role="status"></p>
+    </div>
+
+    <!-- 結果と失敗の説明は固定バーに入れない（バーが画面を占めないように、直下へ置く）。 -->
+    <div class="outcome-area needs-settings">
+      <p id="period-ignored-note" class="bar-note bar-note-warn" hidden></p>
+      <p id="skipped-note" class="bar-note bar-note-warn" hidden></p>
+      <p id="result-note" class="bar-note result-note" hidden></p>
+      <div id="failure-panel" class="notice-panel" hidden>
+        <p id="failure-text" class="warning-banner"></p>
+        <button id="contact-btn" class="secondary-button" type="button" aria-haspopup="dialog" data-i18n="kagayoiSupportContact">Contact support</button>
+      </div>
+    </div>
+
+    <section class="action-panel surface-card needs-settings">
       <div class="summary-panel">
-        <p class="summary-title" data-i18n="popup_current_settings">Current Clean Target</p>
+        <h2 class="summary-title" data-i18n="popup_current_settings">Current settings</h2>
         <p class="summary-hint" data-i18n="popup_current_hint">These settings will be used when you press Clear.</p>
         <div class="summary-row">
           <span class="summary-key" data-i18n="options_time_period">Time Period</span>
@@ -40,34 +63,15 @@
           </div>
         </div>
         <div class="summary-row">
-          <span class="summary-key" data-i18n="popup_selected_data">Deletes</span>
+          <span class="summary-key" data-i18n="popup_selected_data">Data to remove</span>
           <div id="selection-tags" class="selection-tags"></div>
         </div>
       </div>
     </section>
 
-    <section class="settings-card surface-card">
-      <h2 class="settings-title" data-i18n="options_common">Common settings</h2>
-      <ul class="plain-list compact-list" id="common-settings">
-        <li>
-          <label class="checkbox-row" for="autorefresh">
-            <input type="checkbox" name="autorefresh" id="autorefresh">
-            <span data-i18n="options_common_1">Automatically reload all HTTP tabs after clearing</span>
-          </label>
-        </li>
-        <li>
-          <label class="checkbox-row" for="clearonstartup">
-            <input type="checkbox" name="clearonstartup" id="clearonstartup">
-            <span data-i18n="options_common_2">Clear automatically when Chrome starts</span>
-          </label>
-          <p class="warning-banner" id="clearonstartup-warning" data-i18n="options_clearonstartup_warning" hidden></p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="settings-card surface-card">
-      <h2 class="settings-title" data-i18n="options_time_period">Time Period</h2>
-      <div class="time-chip-grid" id="time-period">
+    <section class="settings-card surface-card needs-settings">
+      <h2 class="settings-title" id="time-period-title" data-i18n="options_time_period">Time Period</h2>
+      <div class="time-chip-grid" id="time-period" role="radiogroup" aria-labelledby="time-period-title">
         <label class="time-chip-label" for="last_hour">
           <input type="radio" name="timeperiod" value="last_hour" id="last_hour">
           <span class="time-chip" data-i18n="options_last_hour">Last Hour</span>
@@ -86,106 +90,200 @@
         </label>
         <label class="time-chip-label" for="everything">
           <input type="radio" name="timeperiod" value="everything" id="everything">
-          <span class="time-chip" data-i18n="options_everything">Everything</span>
+          <span class="time-chip" data-i18n="options_everything">All time</span>
         </label>
       </div>
     </section>
 
-    <section class="settings-card surface-card">
-      <h2 class="settings-title" data-i18n="options_remove">Data to Remove</h2>
+    <section class="settings-card surface-card needs-settings" role="group" aria-labelledby="remove-title">
+      <h2 class="settings-title" id="remove-title" data-i18n="options_remove">Data to remove</h2>
+      <div class="bulk-buttons">
+        <button id="select-all-btn" class="secondary-button" type="button" data-i18n="popup_select_all">Select all</button>
+        <button id="select-none-btn" class="secondary-button" type="button" data-i18n="popup_select_none">Deselect all</button>
+      </div>
       <ul class="plain-list option-list" id="remove-list">
-        <li class="option-item">
-          <label class="checkbox-row" for="cache">
-            <input type="checkbox" name="data_to_remove" value="cache" id="cache">
-            <span data-i18n="options_remove_cache">Cache</span>
-          </label>
-          <aside class="more-info">
-            <blockquote data-i18n="options_remove_cache_desc"></blockquote>
-          </aside>
+        <li class="option-group">
+          <h3 class="group-title" id="group-history" data-i18n="popup_group_history">History</h3>
+          <ul class="plain-list option-list" aria-labelledby="group-history">
+            <li class="option-item">
+              <label class="checkbox-row" for="history">
+                <input type="checkbox" name="data_to_remove" value="history" id="history" aria-labelledby="history-name" aria-describedby="history-impact">
+                <span class="option-text">
+                  <span class="option-name" id="history-name" data-i18n="options_remove_history">History</span>
+                  <span class="option-impact" id="history-impact" data-i18n="options_remove_history_impact"></span>
+                </span>
+              </label>
+              <details class="more-info">
+                <summary aria-describedby="history-name" data-i18n="popup_details">Details</summary>
+                <p data-i18n="options_remove_history_desc"></p>
+              </details>
+            </li>
+            <li class="option-item">
+              <label class="checkbox-row" for="downloads">
+                <input type="checkbox" name="data_to_remove" value="downloads" id="downloads" aria-labelledby="downloads-name" aria-describedby="downloads-impact">
+                <span class="option-text">
+                  <span class="option-name" id="downloads-name" data-i18n="options_remove_downloads">Downloads</span>
+                  <span class="option-impact" id="downloads-impact" data-i18n="options_remove_downloads_impact"></span>
+                </span>
+              </label>
+              <details class="more-info">
+                <summary aria-describedby="downloads-name" data-i18n="popup_details">Details</summary>
+                <p data-i18n="options_remove_downloads_desc"></p>
+              </details>
+            </li>
+            <li class="option-item">
+              <label class="checkbox-row" for="formData">
+                <input type="checkbox" name="data_to_remove" value="formData" id="formData" aria-labelledby="formData-name" aria-describedby="formData-impact">
+                <span class="option-text">
+                  <span class="option-name" id="formData-name" data-i18n="options_remove_forms">Form Data</span>
+                  <span class="option-impact" id="formData-impact" data-i18n="options_remove_forms_impact"></span>
+                </span>
+              </label>
+              <details class="more-info">
+                <summary aria-describedby="formData-name" data-i18n="popup_details">Details</summary>
+                <p data-i18n="options_remove_forms_desc"></p>
+              </details>
+            </li>
+          </ul>
         </li>
-        <li class="option-item">
-          <label class="checkbox-row" for="cacheStorage">
-            <input type="checkbox" name="data_to_remove" value="cacheStorage" id="cacheStorage">
-            <span data-i18n="options_remove_cache_storage">Cache Storage</span>
-          </label>
-          <aside class="more-info">
-            <blockquote data-i18n="options_remove_cache_storage_desc"></blockquote>
-          </aside>
+        <li class="option-group">
+          <h3 class="group-title" id="group-sites" data-i18n="popup_group_sites">Sign-ins and site settings</h3>
+          <ul class="plain-list option-list" aria-labelledby="group-sites">
+            <li class="option-item">
+              <label class="checkbox-row" for="cookies">
+                <input type="checkbox" name="data_to_remove" value="cookies" id="cookies" aria-labelledby="cookies-name" aria-describedby="cookies-impact">
+                <span class="option-text">
+                  <span class="option-name" id="cookies-name" data-i18n="options_remove_cookies">Cookies</span>
+                  <span class="option-impact" id="cookies-impact" data-i18n="options_remove_cookies_impact"></span>
+                </span>
+              </label>
+              <details class="more-info">
+                <summary aria-describedby="cookies-name" data-i18n="popup_details">Details</summary>
+                <p data-i18n="options_remove_cookies_desc"></p>
+              </details>
+            </li>
+            <li class="option-item">
+              <label class="checkbox-row" for="localStorage">
+                <input type="checkbox" name="data_to_remove" value="localStorage" id="localStorage" aria-labelledby="localStorage-name" aria-describedby="localStorage-impact">
+                <span class="option-text">
+                  <span class="option-name" id="localStorage-name" data-i18n="options_remove_storage">Local Storage</span>
+                  <span class="option-impact" id="localStorage-impact" data-i18n="options_remove_storage_impact"></span>
+                </span>
+              </label>
+              <p id="firefox-localStorage-note" class="bar-note bar-note-warn option-note" data-i18n="popup_firefox_all_time_only" hidden></p>
+              <details class="more-info">
+                <summary aria-describedby="localStorage-name" data-i18n="popup_details">Details</summary>
+                <p data-i18n="options_remove_storage_desc"></p>
+              </details>
+            </li>
+          </ul>
         </li>
-        <li class="option-item">
-          <label class="checkbox-row" for="cookies">
-            <input type="checkbox" name="data_to_remove" value="cookies" id="cookies">
-            <span data-i18n="options_remove_cookies">Cookies</span>
-          </label>
-          <aside class="more-info">
-            <blockquote data-i18n="options_remove_cookies_desc"></blockquote>
-          </aside>
+        <li class="option-group">
+          <h3 class="group-title" id="group-temp" data-i18n="popup_group_temp">Temporary files</h3>
+          <ul class="plain-list option-list" aria-labelledby="group-temp">
+            <li class="option-item">
+              <label class="checkbox-row" for="cache">
+                <input type="checkbox" name="data_to_remove" value="cache" id="cache" aria-labelledby="cache-name" aria-describedby="cache-impact">
+                <span class="option-text">
+                  <span class="option-name" id="cache-name" data-i18n="options_remove_cache">Cache</span>
+                  <span class="option-impact" id="cache-impact" data-i18n="options_remove_cache_impact"></span>
+                </span>
+              </label>
+              <p id="firefox-cache-note" class="bar-note bar-note-warn option-note" data-i18n="popup_firefox_period_ignored_item" hidden></p>
+              <details class="more-info">
+                <summary aria-describedby="cache-name" data-i18n="popup_details">Details</summary>
+                <p data-i18n="options_remove_cache_desc"></p>
+              </details>
+            </li>
+            <li class="option-item">
+              <label class="checkbox-row" for="cacheStorage">
+                <input type="checkbox" name="data_to_remove" value="cacheStorage" id="cacheStorage" aria-labelledby="cacheStorage-name" aria-describedby="cacheStorage-impact">
+                <span class="option-text">
+                  <span class="option-name" id="cacheStorage-name" data-i18n="options_remove_cache_storage">Cache Storage</span>
+                  <span class="option-impact" id="cacheStorage-impact" data-i18n="options_remove_cache_storage_impact"></span>
+                </span>
+              </label>
+              <details class="more-info">
+                <summary aria-describedby="cacheStorage-name" data-i18n="popup_details">Details</summary>
+                <p data-i18n="options_remove_cache_storage_desc"></p>
+              </details>
+            </li>
+            <li class="option-item">
+              <label class="checkbox-row" for="serviceWorkers">
+                <input type="checkbox" name="data_to_remove" value="serviceWorkers" id="serviceWorkers" aria-labelledby="serviceWorkers-name" aria-describedby="serviceWorkers-impact">
+                <span class="option-text">
+                  <span class="option-name" id="serviceWorkers-name" data-i18n="options_remove_service_workers">Service Workers</span>
+                  <span class="option-impact" id="serviceWorkers-impact" data-i18n="options_remove_service_workers_impact"></span>
+                </span>
+              </label>
+              <p id="firefox-serviceWorkers-note" class="bar-note bar-note-warn option-note" data-i18n="popup_firefox_period_ignored_item" hidden></p>
+              <details class="more-info">
+                <summary aria-describedby="serviceWorkers-name" data-i18n="popup_details">Details</summary>
+                <p data-i18n="options_remove_service_workers_desc"></p>
+              </details>
+            </li>
+          </ul>
         </li>
-        <li class="option-item">
-          <label class="checkbox-row" for="downloads">
-            <input type="checkbox" name="data_to_remove" value="downloads" id="downloads">
-            <span data-i18n="options_remove_downloads">Downloads</span>
-          </label>
-          <aside class="more-info">
-            <blockquote data-i18n="options_remove_downloads_desc"></blockquote>
-          </aside>
-        </li>
-        <li class="option-item">
-          <label class="checkbox-row" for="fileSystems">
-            <input type="checkbox" name="data_to_remove" value="fileSystems" id="fileSystems">
-            <span data-i18n="options_remove_fsys">File Systems</span>
-          </label>
-          <aside class="more-info">
-            <blockquote data-i18n="options_remove_fsys_desc"></blockquote>
-          </aside>
-        </li>
-        <li class="option-item">
-          <label class="checkbox-row" for="formData">
-            <input type="checkbox" name="data_to_remove" value="formData" id="formData">
-            <span data-i18n="options_remove_forms">Form Data</span>
-          </label>
-          <aside class="more-info">
-            <blockquote data-i18n="options_remove_forms_desc"></blockquote>
-          </aside>
-        </li>
-        <li class="option-item">
-          <label class="checkbox-row" for="history">
-            <input type="checkbox" name="data_to_remove" value="history" id="history">
-            <span data-i18n="options_remove_history">History</span>
-          </label>
-          <aside class="more-info">
-            <blockquote data-i18n="options_remove_history_desc"></blockquote>
-          </aside>
-        </li>
-        <li class="option-item">
-          <label class="checkbox-row" for="indexedDB">
-            <input type="checkbox" name="data_to_remove" value="indexedDB" id="indexedDB">
-            <span data-i18n="options_remove_db">Indexed DB</span>
-          </label>
-          <aside class="more-info">
-            <blockquote data-i18n="options_remove_db_desc"></blockquote>
-          </aside>
-        </li>
-        <li class="option-item">
-          <label class="checkbox-row" for="localStorage">
-            <input type="checkbox" name="data_to_remove" value="localStorage" id="localStorage">
-            <span data-i18n="options_remove_storage">Local Storage</span>
-          </label>
-          <aside class="more-info">
-            <blockquote data-i18n="options_remove_storage_desc"></blockquote>
-          </aside>
-        </li>
-        <li class="option-item">
-          <label class="checkbox-row" for="serviceWorkers">
-            <input type="checkbox" name="data_to_remove" value="serviceWorkers" id="serviceWorkers">
-            <span data-i18n="options_remove_service_workers">Service Workers</span>
-          </label>
-          <aside class="more-info">
-            <blockquote data-i18n="options_remove_service_workers_desc"></blockquote>
-          </aside>
+        <li class="option-group">
+          <h3 class="group-title" id="group-apps" data-i18n="popup_group_apps">Data saved by web apps</h3>
+          <ul class="plain-list option-list" aria-labelledby="group-apps">
+            <li class="option-item">
+              <label class="checkbox-row" for="indexedDB">
+                <input type="checkbox" name="data_to_remove" value="indexedDB" id="indexedDB" aria-labelledby="indexedDB-name" aria-describedby="indexedDB-impact">
+                <span class="option-text">
+                  <span class="option-name" id="indexedDB-name" data-i18n="options_remove_db">Indexed DB</span>
+                  <span class="option-impact" id="indexedDB-impact" data-i18n="options_remove_db_impact"></span>
+                </span>
+              </label>
+              <p id="firefox-indexedDB-note" class="bar-note bar-note-warn option-note" data-i18n="popup_firefox_period_ignored_item" hidden></p>
+              <details class="more-info">
+                <summary aria-describedby="indexedDB-name" data-i18n="popup_details">Details</summary>
+                <p data-i18n="options_remove_db_desc"></p>
+              </details>
+            </li>
+            <li class="option-item">
+              <label class="checkbox-row" for="fileSystems">
+                <input type="checkbox" name="data_to_remove" value="fileSystems" id="fileSystems" aria-labelledby="fileSystems-name" aria-describedby="fileSystems-impact">
+                <span class="option-text">
+                  <span class="option-name" id="fileSystems-name" data-i18n="options_remove_fsys">File Systems</span>
+                  <span class="option-impact" id="fileSystems-impact" data-i18n="options_remove_fsys_impact"></span>
+                </span>
+              </label>
+              <details class="more-info">
+                <summary aria-describedby="fileSystems-name" data-i18n="popup_details">Details</summary>
+                <p data-i18n="options_remove_fsys_desc"></p>
+              </details>
+            </li>
+          </ul>
         </li>
       </ul>
     </section>
+
+    <section class="settings-card surface-card needs-settings">
+      <h2 class="settings-title" data-i18n="options_common">Common settings</h2>
+      <ul class="plain-list compact-list" id="common-settings">
+        <li>
+          <label class="checkbox-row" for="autorefresh">
+            <input type="checkbox" name="autorefresh" id="autorefresh" aria-describedby="autorefresh-note">
+            <span data-i18n="options_common_1">Automatically reload all open web pages after clearing</span>
+          </label>
+          <p class="option-note bar-note" id="autorefresh-note" data-i18n="popup_autorefresh_note"></p>
+        </li>
+        <li>
+          <label class="checkbox-row" for="clearonstartup">
+            <input type="checkbox" name="clearonstartup" id="clearonstartup">
+            <span data-i18n="options_common_2">Clear automatically when the browser starts</span>
+          </label>
+          <p class="warning-banner" id="clearonstartup-warning" hidden></p>
+          <p class="warning-banner" id="startup-range" hidden></p>
+        </li>
+      </ul>
+    </section>
+
+    <div class="language-row">
+      <label for="uiLanguage" data-i18n="languageSelectLabel">Language</label>
+      <select id="uiLanguage" class="language-select" data-i18n-attr="aria-label:languageSelectLabel;title:languageSelectTitle"></select>
+    </div>
 
     <div class="support-footer">
       <kagayoi-support-footer product-id="clean-start" firefox-data-consent></kagayoi-support-footer>
