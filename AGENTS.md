@@ -4,7 +4,7 @@
 
 ## 基本
 
-- Bun は `package.json` の `packageManager`（`bun@1.4.5`）、依存は `bun.lock` を正本とし、インストールは `bun run deps` を使う（`bun install` 直接実行へ戻さない）。
+- Bun は `package.json` の `packageManager`（`bun@1.5.0`）、依存は `bun.lock` を正本とし、インストールは `bun run deps` を使う（`bun install` 直接実行へ戻さない）。
 - 実装変更後は `bun --bun run test` を実行し、UI は実際のポップアップでも確認する。
 - `src/shared/kagayoi-support-*`、`src/shared/ui-localizer.js`、`webstore/vitrina/` は外部正本の逐語コピーで、直接改変しない。
 - `manifest.json`・`manifest.firefox.json`・`package.json` の version を一致させる（`manifest.json` が正本、タグは `v<version>`）。

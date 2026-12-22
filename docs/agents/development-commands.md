@@ -1,6 +1,6 @@
 # 開発・検証コマンド
 
-CI に合わせる場合は Bun 1.4.5（`package.json` の `packageManager`）を使い、依存関係は `bun.lock` を正本とします。
+CI に合わせる場合は Bun 1.5.0（`package.json` の `packageManager`）を使い、依存関係は `bun.lock` を正本とします。
 
 ```bash
 bun run deps                                       # lockfile に従うインストール
