@@ -15,7 +15,7 @@
 - `background` は `scripts` 配列のみ（Firefox MV3 は `service_worker` 非対応）。`service_worker` キーは書かない。
 - `browser_specific_settings.gecko.strict_min_version` は **`142.0`**（`data_collection_permissions` の導入版。揃えないと AMO の `KEY_FIREFOX_ANDROID_UNSUPPORTED_BY_MIN_VERSION` 警告が出る）。
 - gecko id は本拡張専用の UUID `{0cf0de6c-d459-4b75-a129-377868fb26db}`（他拡張と共有しない）。
-- `data_collection_permissions` は問い合わせフォームの実データに合わせる。`required` はメールアドレス（`personallyIdentifyingInfo`）と確認コード（`authenticationInfo`）、`optional` は問い合わせ本文（`personalCommunications`）と環境情報（`technicalAndInteraction`）。popup.html のフッターに `firefox-data-consent` を付け、Firefox だけ送信直前に許可を尋ねる。変えると AMO の再審査が要る。
+- `data_collection_permissions` は問い合わせフォームの実データに合わせる。`required` はメールアドレス（`personallyIdentifyingInfo`）と確認コード（`authenticationInfo`）、`optional` は問い合わせ本文（`personalCommunications`）と環境情報（`technicalAndInteraction`）。popup.html のフッターに `firefox-data-consent` を付け、Firefox だけ送信直前に許可を尋ねる。本文の許可が無いと送信せず、環境情報の許可だけが無い場合は環境情報を付けずに送る。変えると AMO の再審査が要る。
 - version は `manifest.json`・`manifest.firefox.json`・`package.json` を一致させる（`publish-firefox` job が相互整合とタグ名を照合）。
 
 ## 初回 AMO 登録
