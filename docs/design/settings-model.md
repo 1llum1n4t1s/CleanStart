@@ -5,7 +5,7 @@
 | キー | 意味 | 既定値 |
 | --- | --- | --- |
 | `autorefresh` | 手動削除後に全 HTTP(S) タブを再読み込みするか | `false` |
-| `clearonstartup` | Chrome 起動時に自動削除するか | `false` |
+| `clearonstartup` | ブラウザー起動時に自動削除するか | `false` |
 | `dataToRemove` | 削除対象の配列を JSON 文字列化した値 | `cache`, `cacheStorage`, `fileSystems`, `indexedDB` |
 | `timePeriod` | `last_hour` / `last_day` / `last_week` / `last_month` / `everything` | `last_hour` |
 
