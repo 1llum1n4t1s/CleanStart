@@ -12,7 +12,7 @@
     "test": "bun test tests/*.test.js"
   },
   "devDependencies": {
-    "@kagayoi/support-extension": "1.0.16",
+    "@kagayoi/support-extension": "1.0.17",
     "puppeteer": "26.3.0",
     "sharp": "0.35.6",
     "web-ext": "10.10.0"
